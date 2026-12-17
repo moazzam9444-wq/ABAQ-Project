@@ -1,0 +1,31 @@
+@using Nop.Core
+@inject IWorkContext workContext
+@{ var ar = (await workContext.GetWorkingLanguageAsync()).Rtl;
+    string? Current(string path) => string.Equals(Context.Request.Path.Value?.TrimEnd('/'), path, StringComparison.OrdinalIgnoreCase) ? "page" : null;
+}
+<div class="nafas-announcement">
+    
+    <span>@(ar ? "توصيل مجاني داخل الأردن للطلبات من ١٠٠ دينار" : "Free Jordan delivery on orders from 100 JOD")</span>
+</div>
+<header class="header nafas-header abaq-bar">
+    <a class="skip" href="#main">@T("Header.SkipNavigation.Text")</a>
+    <div class="header-upper">
+        <div class="header-logo">@await Component.InvokeAsync(typeof(LogoViewComponent))</div>
+                <div role="search" class="search-box store-search-box">@await Component.InvokeAsync(typeof(SearchBoxViewComponent))</div>
+        <div class="nafas-header-right">
+            <div class="header-selectors-wrapper">@await Component.InvokeAsync(typeof(LanguageSelectorViewComponent))</div>
+            <div class="header-links-wrapper">@await Component.InvokeAsync(typeof(HeaderLinksViewComponent))</div>
+        </div>
+    </div>
+    <div class="nafas-nav-row">
+        <nav class="nafas-navigation" aria-label="@(ar ? "تصفح المتجر" : "Shop navigation")">
+            <a href="/perfumes" aria-current="@Current("/perfumes")">@(ar ? "كل العطور" : "All fragrances")</a>
+            <a href="/woody-perfumes" aria-current="@Current("/woody-perfumes")">@(ar ? "خشبية" : "Woody")</a>
+            <a href="/floral-perfumes" aria-current="@Current("/floral-perfumes")">@(ar ? "زهرية" : "Floral")</a>
+            <a href="/fresh-perfumes" aria-current="@Current("/fresh-perfumes")">@(ar ? "منعشة" : "Fresh")</a>
+            <a href="/amber-perfumes" aria-current="@Current("/amber-perfumes")">@(ar ? "شرقية وعنبرية" : "Amber & oriental")</a>
+            <a class="finder-nav" href="/fragrance-finder" aria-current="@Current("/fragrance-finder")"><span aria-hidden="true">✧</span> @if (ar) { <text>اكتشف عطرك</text> } else { <span class="finder-full">Find your fragrance</span><span class="finder-short">Scent finder</span> }</a>
+        </nav>
+
+    </div>
+</header>

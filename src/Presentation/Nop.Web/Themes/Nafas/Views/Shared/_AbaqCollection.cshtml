@@ -1,0 +1,63 @@
+@model IEnumerable<ProductOverviewModel>
+@inject Nop.Core.IWorkContext workContext
+@{
+    var ar = (await workContext.GetWorkingLanguageAsync()).Rtl;
+    var query = Context.Request.Query;
+    var gender = query["gender"].ToString();
+    var sort = query["sort"].ToString();
+    var ceiling = int.TryParse(query["max"], out var max) && max > 0 ? max : 0;
+    var groups = new[] { ("", ar?"الكل":"All"), ("male",ar?"رجالي":"Men"), ("female",ar?"نسائي":"Women"), ("unisex",ar?"للجنسين":"Unisex") };
+    if (!groups.Any(g => g.Item1 == gender)) gender = "";
+    // Source: store-data/catalog.json, keyed by stable product SKU.
+    string Audience(string sku) => sku switch {
+"NAFAS-016" or "NAFAS-017" or "NAFAS-019" or "NAFAS-020" or "NAFAS-021" or "NAFAS-022" or "NAFAS-023" or "NAFAS-024" or "NAFAS-025" or "NAFAS-027" or "NAFAS-028" or "NAFAS-029" or "NAFAS-030" or "NAFAS-032" or "NAFAS-035" or "NAFAS-036" or "NAFAS-046" or "NAFAS-048" or "NAFAS-049" or "NAFAS-050" or "NAFAS-051" or "NAFAS-054" or "NAFAS-055" or "NAFAS-060" => "female",
+"NAFAS-001" or "NAFAS-003" or "NAFAS-005" or "NAFAS-009" or "NAFAS-012" or "NAFAS-014" or "NAFAS-015" or "NAFAS-034" or "NAFAS-037" or "NAFAS-038" or "NAFAS-039" or "NAFAS-040" or "NAFAS-041" or "NAFAS-044" or "NAFAS-045" or "NAFAS-059" => "male",
+"NAFAS-002" or "NAFAS-004" or "NAFAS-006" or "NAFAS-007" or "NAFAS-008" or "NAFAS-010" or "NAFAS-011" or "NAFAS-013" or "NAFAS-018" or "NAFAS-026" or "NAFAS-031" or "NAFAS-033" or "NAFAS-042" or "NAFAS-043" or "NAFAS-047" or "NAFAS-052" or "NAFAS-053" or "NAFAS-056" or "NAFAS-057" or "NAFAS-058" => "unisex",
+        _ => ""
+    };
+    var items = Model.Where(p => (gender == "" || Audience(p.Sku) == gender)
+        && (ceiling == 0 || p.ProductPrice.PriceValue <= ceiling));
+    items = sort switch {
+        "low" => items.OrderBy(p => p.ProductPrice.PriceValue),
+        "high" => items.OrderByDescending(p => p.ProductPrice.PriceValue),
+        _ => items
+    };
+    var list = items.ToList();
+    const int size = 12;
+    var pages = Math.Max(1,(list.Count + size - 1)/size);
+    var current = int.TryParse(query["page"],out var n) ? Math.Clamp(n,1,pages) : 1;
+    string Link(string audience,int number) => $"?gender={audience}&sort={(sort is "low" or "high" ? sort : "")}&max={(ceiling>0?ceiling.ToString():"")}&page={number}";
+}
+<div class="page category-page abaq-collection">
+    <h1>@(ViewData["CollectionName"] ?? (ar?"كل العطور":"All fragrances"))</h1>
+    <div class="abaq-tools">
+        <nav aria-label="@(ar?"لمن العطر؟":"Shop by audience")">
+            @foreach(var g in groups){
+                <a href="@Link(g.Item1,1)" aria-current="@(gender==g.Item1?"true":null)">@g.Item2</a>
+            }
+        </nav>
+        <form method="get" action="@Context.Request.Path">
+            <input type="hidden" name="gender" value="@gender"/>
+            <input name="max" type="number" min="1" placeholder="@(ar?"أقصى سعر (د.أ)":"Max JOD")" aria-label="@(ar?"أقصى سعر بالدينار":"Maximum price in JOD")" value="@(ceiling>0?ceiling.ToString():"")"/>
+            <select name="sort" aria-label="@(ar?"الترتيب":"Sort by")">
+                <option value="">@(ar?"ترتيب مقترح":"Featured")</option>
+                <option value="low" selected="@(sort=="low")">@(ar?"الأقل سعرًا":"Lowest price")</option>
+                <option value="high" selected="@(sort=="high")">@(ar?"الأعلى سعرًا":"Highest price")</option>
+            </select>
+            <button type="submit">@(ar?"تطبيق":"Apply")</button>
+        </form>
+    </div>
+    <p>@(list.Count==0 ? (ar?"ما لقينا عطور بهالمواصفات":"No matches") : $"{(current-1)*size+1}–{Math.Min(current*size,list.Count)} {(ar?"من":"of")} {list.Count}")
+        @if(ceiling>0 || gender!="" || sort!=""){<a href="@Context.Request.Path">@(ar?"مسح الفلاتر":"Clear filters")</a>}
+    </p>
+    <div class="page-body"><div class="product-grid"><div class="item-grid">
+        @foreach(var product in list.Skip((current-1)*size).Take(size)){
+            <div class="item-box">@await Html.PartialAsync("_ProductBox",product)</div>
+        }
+    </div></div></div>
+    @if(pages>1){
+        <nav class="abaq-pages" aria-label="@(ar?"صفحات العطور":"Fragrance pages")">
+            @for(int i=1;i<=pages;i++){<a href="@Link(gender,i)" aria-current="@(current==i?"page":null)">@i</a>}
+        </nav>
+    }
+</div>
