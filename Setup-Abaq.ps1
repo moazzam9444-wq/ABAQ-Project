@@ -1,6 +1,17 @@
 #requires -Version 7.0
 $ErrorActionPreference = 'Stop'
 Set-Location -LiteralPath $PSScriptRoot
+$runtimeDirectories = @(
+    'src/Presentation/Nop.Web/App_Data/TempUploads',
+    'src/Presentation/Nop.Web/App_Data/DataProtectionKeys',
+    'src/Presentation/Nop.Web/Logs',
+    'src/Presentation/Nop.Web/wwwroot/db_backups',
+    'src/Presentation/Nop.Web/wwwroot/bundles',
+    'src/Presentation/Nop.Web/wwwroot/files/exportimport',
+    'src/Presentation/Nop.Web/wwwroot/images/thumbs',
+    'src/Presentation/Nop.Web/wwwroot/images/uploaded'
+)
+foreach ($directory in $runtimeDirectories) { $null = New-Item -ItemType Directory -Path (Join-Path $PSScriptRoot $directory) -Force }
 $null = Get-Command dotnet -ErrorAction Stop
 $sdkVersion = & dotnet --version
 if ($LASTEXITCODE -ne 0) { throw 'Install the .NET SDK specified in global.json, then run Setup-Abaq.ps1 again.' }

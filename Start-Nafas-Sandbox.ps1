@@ -5,7 +5,6 @@ Set-Location -LiteralPath $PSScriptRoot
 $client = Read-Host 'PayPal Sandbox Client ID' -AsSecureString
 $secret = Read-Host 'PayPal Sandbox Secret' -AsSecureString
 try {
-    & "$PSScriptRoot/Setup-Abaq.ps1"
     $env:NAFAS_SANDBOX_CLIENT_ID = [Net.NetworkCredential]::new('', $client).Password.Trim()
     $env:NAFAS_SANDBOX_SECRET = [Net.NetworkCredential]::new('', $secret).Password.Trim()
     if ([string]::IsNullOrWhiteSpace($env:NAFAS_SANDBOX_CLIENT_ID) -or [string]::IsNullOrWhiteSpace($env:NAFAS_SANDBOX_SECRET)) {
@@ -26,6 +25,7 @@ try {
         }
     }
     foreach ($storeListenerId in $storeListeners) { Stop-Process -Id $storeListenerId -ErrorAction Stop }
+    & "$PSScriptRoot/Setup-Abaq.ps1"
     Write-Host 'PayPal Sandbox verified. Starting ABAQ at http://localhost:5090 (test payments only).' -ForegroundColor Green
     $env:Logging__LogLevel__Default = 'Warning'
     dotnet run --project src/Presentation/Nop.Web/Nop.Web.csproj --no-build --no-launch-profile --urls http://localhost:5090
