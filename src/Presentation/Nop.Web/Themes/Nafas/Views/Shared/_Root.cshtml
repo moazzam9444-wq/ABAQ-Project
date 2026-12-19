@@ -2,7 +2,7 @@
 @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.BodyStartHtmlTagAfter })
 @{ await Html.RenderPartialAsync("_Notifications"); }
 @{ await Html.RenderPartialAsync("_JavaScriptDisabledWarning"); }
-<div class="master-wrapper-page">
+<div class="master-wrapper-page" style="--abaq-notes:url('@(await Abaq.Image("notes"))')">
     @await Component.InvokeAsync(typeof(AdminHeaderLinksViewComponent))
     @{ await Html.RenderPartialAsync("_Header"); }
     <main class="master-wrapper-content" id="main">

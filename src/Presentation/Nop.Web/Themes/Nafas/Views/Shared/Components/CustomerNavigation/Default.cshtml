@@ -17,7 +17,7 @@
 }
 <nav class="account-menu" aria-label="@T("Account.Navigation")">
     <h2>@T("Account.Navigation")</h2>
-    <select aria-label="@(ar ? "انتقل إلى قسم في حسابك" : "Account section")" onchange="location.assign(this.value)">
+    <select aria-label="@(await Abaq.Text("a95eb39a7f60", ar))" onchange="location.assign(this.value)">
         @foreach (var item in Model.CustomerNavigationItems)
         {
             <option value="@Url.RouteUrl(item.RouteName)" selected="@(Model.SelectedTab == item.Tab)">@item.Title</option>

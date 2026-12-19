@@ -3,6 +3,7 @@
 @{
     Layout = "";
     var rtl = await Html.ShouldUseRtlThemeAsync();
+    NopHtml.AppendCssFileParts("~/Themes/Nafas/Content/css/boutique.css");
     NopHtml.AppendCssFileParts("~/Themes/Nafas/Content/css/abaq.css");
     NopHtml.AppendCssFileParts("~/Themes/Nafas/Content/css/nafas.css");
     NopHtml.AppendCssFileParts($"~/Themes/Nafas/Content/css/styles{(rtl ? ".rtl" : "")}.css");

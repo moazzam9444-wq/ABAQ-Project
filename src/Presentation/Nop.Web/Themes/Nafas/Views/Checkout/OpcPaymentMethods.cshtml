@@ -33,7 +33,7 @@
                     var paymentMethod = Model.PaymentMethods[i];
                     var paymentMethodName = paymentMethod.PaymentMethodSystemName switch
                     {
-                        "Payments.CheckMoneyOrder" => ar ? "الدفع عند الاستلام" : "Cash on delivery",
+                        "Payments.CheckMoneyOrder" => await Abaq.Text("5619a7475db3", ar),
                         "Payments.NafasSandbox" => "PayPal Sandbox",
                         _ => paymentMethod.Name
                     };

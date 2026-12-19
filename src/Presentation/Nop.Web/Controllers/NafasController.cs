@@ -17,6 +17,7 @@ namespace Nop.Web.Controllers;
 
 /// <summary>Locally hosted neural semantic retrieval over the live perfume catalog.</summary>
 public class NafasController(
+    AbaqContent content,
     IProductService productService,
     ICategoryService categoryService,
     IUrlRecordService urlRecordService,
@@ -69,15 +70,26 @@ public class NafasController(
         return View(await productModelFactory.PrepareProductOverviewModelsAsync(products));
     }
 
+    [HttpPost("nafas/chat-scope")]
+    [ValidateAntiForgeryToken]
+    [RequestSizeLimit(4096)]
+    public async Task<IActionResult> ChatScope(string query, string language)
+    {
+        return Json(new { allowed = AbaqChatScope.Allows(query), message=await content.Text("scope",language=="ar") });
+    }
+
     [HttpPost("nafas/recommend")]
     [ValidateAntiForgeryToken]
     [RequestSizeLimit(16384)]
-    public async Task<IActionResult> Recommend(string query, decimal? budget, string category, string language, CancellationToken cancellationToken, bool chat = false)
+    public async Task<IActionResult> Recommend(string query, decimal? budget, string category, string language, CancellationToken cancellationToken, bool chat = false, string gender = null, int[] excludeIds = null)
     {
         var ar = language == "ar";
-        if (string.IsNullOrWhiteSpace(query) || query.Trim().Length < 3 || query.Length > 500 || budget is <= 0 or > 10000 ||
+        if ((!string.IsNullOrEmpty(gender) && gender is not ("male" or "female" or "unisex")) || excludeIds?.Length > 100 || string.IsNullOrWhiteSpace(query) || query.Trim().Length < 3 || query.Length > 500 || budget is <= 0 or > 10000 ||
             (!string.IsNullOrEmpty(category) && !CategorySlugs.Contains(category)))
             return BadRequest(new { message = ar ? "اكتب تفضيلاتك (٣–٥٠٠ حرف) وحدّد ميزانية موجبة بالدينار." : "Describe your preferences in 3–500 characters and use a positive JOD budget." });
+
+        if (!AbaqChatScope.Allows(query))
+            return Json(new { message=await content.Text("scope",ar), products=Array.Empty<object>(), outOfScope=true });
 
         if (!await RequestSlots.WaitAsync(0, cancellationToken))
             return StatusCode(429, new { message = ar ? "المساعد مشغول الآن. جرّب بعد لحظات." : "The assistant is busy. Please try again shortly." });
@@ -87,7 +99,7 @@ public class NafasController(
             // Published products are searched through nopCommerce so ACL/store visibility still applies.
             var store = await storeContext.GetCurrentStoreAsync();
             var allProducts = (await productService.SearchProductsAsync(pageSize: 200, storeId: store.Id, visibleIndividuallyOnly: true))
-                .Where(p => p.Sku?.StartsWith("NAFAS-", StringComparison.Ordinal) == true && !p.DisableBuyButton && !p.CallForPrice &&
+                .Where(p => !p.DisableBuyButton && !p.CallForPrice &&
                     (p.ManageInventoryMethodId == 0 || p.StockQuantity > 0))
                 .OrderBy(p => p.Id).ToList();
             var eligibleIds = allProducts.Select(p => p.Id).ToHashSet();
@@ -100,7 +112,8 @@ public class NafasController(
                 else eligibleIds.IntersectWith((await productService.SearchProductsAsync(pageSize: 200, storeId: store.Id,
                     categoryIds: [categoryId.Value], visibleIndividuallyOnly: true)).Select(p => p.Id));
             }
-            var candidates = allProducts.Where(p => eligibleIds.Contains(p.Id) && (!budget.HasValue || p.Price <= budget.Value)).ToList();
+            var scents = await content.Scents();
+            var candidates = allProducts.Where(p => eligibleIds.Contains(p.Id) && (string.IsNullOrEmpty(gender) || scents(p.Id,p.Sku).Gender==gender) && !(excludeIds??[]).Contains(p.Id) && (!budget.HasValue || p.Price <= budget.Value)).ToList();
             if (candidates.Count == 0)
                 return Json(new { message = ar ? "ما لقينا عطور ضمن هالميزانية والمجموعة. جرّب ترفع الميزانية أو تختار كل العائلات." : "No fragrances match this budget and family. Try a higher budget or any family.", products = Array.Empty<object>() });
 
@@ -132,7 +145,7 @@ public class NafasController(
                 var description = await localizationService.GetLocalizedAsync(product, p => p.ShortDescription);
                 products.Add(new
                 {
-                    id = product.Id, name = await localizationService.GetLocalizedAsync(product, p => p.Name),
+                    id = product.Id, scent = scents(product.Id, product.Sku), name = await localizationService.GetLocalizedAsync(product, p => p.Name),
                     url = "/" + await urlRecordService.GetSeNameAsync(product),
                     image,
                     price = product.Price.ToString("0.000", System.Globalization.CultureInfo.InvariantCulture) + " JOD",
@@ -173,4 +186,3 @@ public class NafasController(
         return normA > 0 && normB > 0 ? dot / Math.Sqrt(normA * normB) : 0;
     }
 }
-

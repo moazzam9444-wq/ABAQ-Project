@@ -2,18 +2,18 @@
 @inject IWorkContext workContext
 @{ var ar = (await workContext.GetWorkingLanguageAsync()).Rtl; }
 <section class="nafas-finder" id="fragrance-finder" aria-labelledby="finder-title" data-language="@(ar ? "ar" : "en")">
-    <div class="finder-intro"><span class="finder-symbol" aria-hidden="true">✧</span><p>@(ar ? "مساعد عبق الذكي" : "Your AI fragrance finder")</p><h2 id="finder-title">@(ar ? "احكِ لنا عن ذوقك.\nونقرّب لك الاختيار." : "Tell us what you love.\nFind what feels like you.")</h2><p>@(ar ? "صف الروائح أو الأجواء التي تحبّها. مساعدنا يقارن تفضيلاتك بالعطور الموجودة في المتجر ليقترح الأقرب إلك." : "Describe the notes, mood or occasion you have in mind. Our assistant compares your preferences with the fragrances in our store.")</p><span class="finder-privacy">@(ar ? "تفضيلاتك تُعالج محليًا على جهاز المتجر." : "Your preferences are processed locally on the store computer.")</span></div>
+    <div class="finder-intro"><span class="finder-symbol" aria-hidden="true">✧</span><p>@(await Abaq.Text("c7a51ecd6191", ar))</p><h2 id="finder-title">@(await Abaq.Text("faa8eacbd65f", ar))</h2><p>@(await Abaq.Text("f1ca26ea514b", ar))</p><span class="finder-privacy">@(await Abaq.Text("48f16fbaa5c4", ar))</span></div>
     <div class="finder-interaction">
         <form class="finder-form" action="/nafas/recommend" method="post">
             @Html.AntiForgeryToken()
-            <label for="scent-query">@(ar ? "شو العطر اللي بتدور عليه؟" : "What does your next fragrance feel like?")</label>
-            <textarea id="scent-query" name="query" rows="3" minlength="3" maxlength="500" required placeholder="@(ar ? "مثلًا: عطر خشبي دافئ للمساء، بحب الفانيلا وما بحب الروائح الحادة…" : "For example: a warm, woody evening fragrance. I love vanilla and soft spices…")"></textarea>
-            <div class="finder-fields"><div><label for="scent-budget">@(ar ? "أعلى ميزانية (دينار)" : "Maximum budget (JOD)")</label><input id="scent-budget" name="budget" type="number" min="1" max="10000" step="0.001" placeholder="@(ar ? "اختياري" : "Optional")" /></div><div><label for="scent-family">@(ar ? "العائلة العطرية" : "Fragrance family")</label><select id="scent-family" name="category"><option value="">@(ar ? "كل العائلات" : "Any family")</option><option value="woody-perfumes">@(ar ? "خشبية" : "Woody")</option><option value="floral-perfumes">@(ar ? "زهرية" : "Floral")</option><option value="fresh-perfumes">@(ar ? "منعشة" : "Fresh")</option><option value="amber-perfumes">@(ar ? "شرقية وعنبرية" : "Amber & oriental")</option></select></div></div>
-            <button class="nafas-button" type="submit">@(ar ? "اقترح لي عطرًا" : "Find my fragrance")</button>
+            <label for="scent-query">@(await Abaq.Text("98a444ee6b79", ar))</label>
+            <textarea id="scent-query" name="query" rows="3" minlength="3" maxlength="500" required placeholder="@(await Abaq.Text("1251e96f373a", ar))"></textarea>
+            <div class="finder-fields"><div><label for="scent-budget">@(await Abaq.Text("16d3094aed7f", ar))</label><input id="scent-budget" name="budget" type="number" min="1" max="10000" step="0.001" placeholder="@(await Abaq.Text("2b50732cbce2", ar))" /></div><div><label for="scent-family">@(await Abaq.Text("080ee7afd1bd", ar))</label><select id="scent-family" name="category"><option value="">@(await Abaq.Text("846d26d3d979", ar))</option><option value="woody-perfumes">@(await Abaq.Text("801c5453fc93", ar))</option><option value="floral-perfumes">@(await Abaq.Text("735211627ba1", ar))</option><option value="fresh-perfumes">@(await Abaq.Text("e5b5873f96d6", ar))</option><option value="amber-perfumes">@(await Abaq.Text("d35b90a38c3e", ar))</option></select></div></div>
+            <button class="nafas-button" type="submit">@(await Abaq.Text("76c6615bf783", ar))</button>
             <p class="finder-status" role="status" aria-live="polite"></p>
         </form>
         <div class="finder-results" aria-live="polite"></div>
-        <noscript><p>@(ar ? "فعّل JavaScript لاستخدام مساعد العطور، أو تصفّح المجموعات من القائمة." : "Enable JavaScript to use the fragrance finder, or browse the collections from the navigation.")</p></noscript>
+        <noscript><p>@(await Abaq.Text("eb8117be9eff", ar))</p></noscript>
     </div>
 </section>
 <script src="~/Themes/Nafas/Content/js/nafas.js" asp-location="Footer" asp-exclude-from-bundle="true"></script>

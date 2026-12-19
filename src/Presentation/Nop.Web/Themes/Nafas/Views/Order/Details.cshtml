@@ -13,6 +13,8 @@
     {
         Layout = "_Print";
     }
+    var ar = await Html.ShouldUseRtlThemeAsync();
+    NopHtml.AppendCssFileParts("~/Themes/Nafas/Content/css/invoice.css");
     //title
     NopHtml.AddTitleParts(T("PageTitle.OrderDetails").Text);
     //page class
@@ -22,15 +24,15 @@
 {
     <script asp-location="Footer">
         $(function() {
-            window.print();
+            document.fonts.ready.then(() => window.print());
         });
     </script>
 }
-<div class="page order-details-page">
+<div class="page order-details-page abaq-invoice">
     @if (!Model.PrintMode)
     {
         <div class="page-title">
-            <h1>@T("Order.OrderInformation")</h1>
+            <h1>@(await Abaq.Text("5f6d1f2c55c0", ar))</h1>
             <a href="@Url.RouteUrl(NopRouteNames.Standard.PRINT_ORDER_DETAILS, new { orderId = Model.Id })" target="_blank" class="button-2 print-order-button">@T("Order.Print")</a>
             @if (!Model.PdfInvoiceDisabled)
             {
@@ -51,27 +53,22 @@
             }
         </div>
     }
-    @if (Model.PrintMode)
-    {
-        <header class="invoice-brand"><strong dir="ltr">A B A Q</strong><span>@(await Html.ShouldUseRtlThemeAsync() ? "عبق  ·  فاتورة الطلب" : "Order invoice")</span></header>
-    }
-    <div class="page-body">
+    <div class="page-body" id="abaq-sheet">
+        <header class="receipt-head">
+            <div class="receipt-logo" dir="ltr">ABAQ<span>.</span></div>
+            <div class="receipt-id">
+                <h2>@(await Abaq.Text("84061fa08a5c", ar)) <bdi dir="ltr">#@Model.CustomOrderNumber</bdi></h2>
+                <time datetime="@Model.CreatedOn.ToString("yyyy-MM-dd")">@Model.CreatedOn.ToString("dd MMMM yyyy")</time>
+            </div>
+        </header>
         @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.OrderDetailsPageTop, additionalData = Model })
         <div class="order-overview">
-            <div class="order-number">
-                <strong>@T("Order.Order#")@Model.CustomOrderNumber</strong>
-            </div>
-            <ul class="order-overview-content">
-                <li class="order-date">
-                    @T("Order.OrderDate"): @Model.CreatedOn.ToString("D")
-                </li>
-                <li class="order-status">
-                    @T("Order.OrderStatus"): @Model.OrderStatusText
-                </li>
-                <li class="order-total">
-                    @T("Order.OrderTotal"): <strong>@Model.OrderTotal</strong>
-                </li>
-            </ul>
+            <div><span>@T("Order.OrderStatus")</span><strong>@Model.OrderStatusText</strong></div>
+            @if (!string.IsNullOrEmpty(Model.PaymentMethodStatus))
+            {
+                <div><span>@T("Order.Payment.Status")</span><strong>@Model.PaymentMethodStatus</strong></div>
+            }
+            <div><span>@T("Order.OrderTotal")</span><strong><bdi>@Model.OrderTotal</bdi></strong></div>
             @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.OrderDetailsPageOverview, additionalData = Model })
         </div>
         <div class="order-details-area">
@@ -87,13 +84,13 @@
                         <li class="email">
                             @T("Order.Email"): @Model.BillingAddress.Email
                         </li>
-                        @if (Model.BillingAddress.PhoneEnabled)
+                        @if (Model.BillingAddress.PhoneEnabled && !string.IsNullOrWhiteSpace(Model.BillingAddress.PhoneNumber))
                         {
                             <li class="phone">
                                 @T("Order.Phone"): @Model.BillingAddress.PhoneNumber
                             </li>
                         }
-                        @if (Model.BillingAddress.FaxEnabled)
+                        @if (Model.BillingAddress.FaxEnabled && !string.IsNullOrWhiteSpace(Model.BillingAddress.FaxNumber))
                         {
                             <li class="fax">
                                 @T("Order.Fax"): @Model.BillingAddress.FaxNumber
@@ -145,17 +142,6 @@
                                     @Model.PaymentMethod
                                 </span>
                             </li>
-                            @if (!Model.PrintMode)
-                            {
-                                <li class="payment-method-status">
-                                    <span class="label">
-                                        @T("Order.Payment.Status"):
-                                    </span>
-                                    <span class="value">
-                                        @Model.PaymentMethodStatus
-                                    </span>
-                                </li>
-                            }
                             @if (!Model.PrintMode && Model.CanRePostProcessPayment)
                             {
                                 @*Complete payment (for redirection payment methods)*@
@@ -189,13 +175,13 @@
                                 <li class="email">
                                     @T("Order.Email"): @Model.ShippingAddress.Email
                                 </li>
-                                if (Model.ShippingAddress.PhoneEnabled)
+                                if (Model.ShippingAddress.PhoneEnabled && !string.IsNullOrWhiteSpace(Model.ShippingAddress.PhoneNumber))
                                 {
                                     <li class="phone">
                                         @T("Order.Phone"): @Model.ShippingAddress.PhoneNumber
                                     </li>
                                 }
-                                if (Model.ShippingAddress.FaxEnabled)
+                                if (Model.ShippingAddress.FaxEnabled && !string.IsNullOrWhiteSpace(Model.ShippingAddress.FaxNumber))
                                 {
                                     <li class="fax">
                                         @T("Order.Fax"): @Model.ShippingAddress.FaxNumber
@@ -578,6 +564,10 @@
                 }
             </div>
             <div class="section totals">
+                <div class="receipt-note">
+                    <strong>@(await Abaq.Text("69504062661b", ar))</strong>
+                    <p>@(await Abaq.Text("a2c6f11f4369", ar))</p>
+                </div>
                 <div class="total-info">
                     <table class="cart-total">
                         <tbody>
@@ -712,4 +702,3 @@
         @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.OrderDetailsPageBottom, additionalData = Model })
     </div>
 </div>
-

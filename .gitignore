@@ -245,3 +245,7 @@ src/Tests/Nop.Tests/Connections.resx
 **/wwwroot/db_backups/**
 **/wwwroot/files/exportimport/**
 **/wwwroot/abaq-*-test.html
+
+# Local development credentials
+**/secrets.json
+**/secrets.*.json

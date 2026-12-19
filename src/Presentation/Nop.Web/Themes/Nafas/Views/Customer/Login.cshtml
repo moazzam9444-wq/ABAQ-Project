@@ -21,10 +21,10 @@
     <div class="page-body">
         @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.LoginTop, additionalData = Model })
         <div class="access-shell">
-            <div class="access-image"><img src="~/Themes/Nafas/Content/images/abaq-cedar.png" asp-append-version="true" alt="" fetchpriority="high" /></div>
+            <div class="access-image"><img src="@(await Abaq.Image("cedar"))" asp-append-version="true" alt="" fetchpriority="high" /></div>
             <div class="access-body">
-                <h1>@(ar ? "أهلًا بعودتك إلى عبق" : "Welcome back to ABAQ")</h1>
-                <p>@(ar ? "سجّل دخولك لتتابع طلباتك وتسترجع عطورك المفضّلة." : "Sign in to track your orders and revisit your favourite fragrances.")</p>
+                <h1>@(await Abaq.Text("f994f8577b3f", ar))</h1>
+                <p>@(await Abaq.Text("584e4b2bae27", ar))</p>
             <div class="returning-wrapper fieldset">
                 <form asp-route="@NopRouteNames.General.LOGIN" asp-route-returnurl="@Context.Request.Query["ReturnUrl"]" method="post" autocomplete="on">
                     <div asp-validation-summary="ModelOnly" class="message-error">@T("Account.Login.Unsuccessful")</div>
@@ -56,7 +56,7 @@
                             <label asp-for="Password"></label>
                             <div class="login-password">
                                 <input asp-for="Password" class="password" autocomplete="current-password" />
-                                <button type="button" class="password-eye" aria-pressed="false" aria-label="@(ar ? "إظهار كلمة المرور" : "Show password")"></button>
+                                <button type="button" class="password-eye" aria-pressed="false" aria-label="@(await Abaq.Text("0df2f9459e25", ar))"></button>
                             </div>
                             <span asp-validation-for="Password"></span>
                         </div>
@@ -90,7 +90,7 @@
             </div>
             @if (Model.RegistrationType != UserRegistrationType.Disabled)
             {
-                <div class="access-register">@(ar ? "جديد على عبق؟" : "New to ABAQ?") <a href="@registerUrl">@(ar ? "أنشئ حسابًا" : "Create an account")</a></div>
+                <div class="access-register">@(await Abaq.Text("729ca7dc94b0", ar)) <a href="@registerUrl">@(await Abaq.Text("f422307c65db", ar))</a></div>
             }
             @if (Model.CheckoutAsGuest)
             {
@@ -142,5 +142,3 @@
         applyMode();
     });
 </script>
-
-

@@ -21,7 +21,9 @@
       "Lemon",
       "Vetiver",
       "Patchouli (Indonesia)"
-    ]
+    ],
+    "sku": "NAFAS-001",
+    "gender": "male"
   },
   {
     "family": "woody-perfumes",
@@ -39,7 +41,9 @@
       "Ambrette Seed",
       "Rose (Turkey)",
       "Musk"
-    ]
+    ],
+    "sku": "NAFAS-002",
+    "gender": "unisex"
   },
   {
     "family": "woody-perfumes",
@@ -57,7 +61,9 @@
       "Patchouli (Indonesia)",
       "Beeswax",
       "Sandalwood"
-    ]
+    ],
+    "sku": "NAFAS-003",
+    "gender": "male"
   },
   {
     "family": "woody-perfumes",
@@ -75,7 +81,9 @@
       "Spicy Notes",
       "Vanilla",
       "Leather"
-    ]
+    ],
+    "sku": "NAFAS-004",
+    "gender": "unisex"
   },
   {
     "family": "woody-perfumes",
@@ -95,7 +103,9 @@
       "Bergamot",
       "Lime",
       "Mint"
-    ]
+    ],
+    "sku": "NAFAS-005",
+    "gender": "male"
   },
   {
     "family": "woody-perfumes",
@@ -119,7 +129,9 @@
       "Fig",
       "Leather",
       "Musk"
-    ]
+    ],
+    "sku": "NAFAS-006",
+    "gender": "unisex"
   },
   {
     "family": "woody-perfumes",
@@ -139,7 +151,9 @@
       "Hyacinth",
       "Incense / Olibanum",
       "Peony"
-    ]
+    ],
+    "sku": "NAFAS-007",
+    "gender": "unisex"
   },
   {
     "family": "woody-perfumes",
@@ -157,7 +171,9 @@
       "Cedarwood",
       "Juniper Berries",
       "Musk"
-    ]
+    ],
+    "sku": "NAFAS-008",
+    "gender": "unisex"
   },
   {
     "family": "woody-perfumes",
@@ -181,7 +197,9 @@
       "Elemi",
       "Ginger",
       "Incense / Olibanum"
-    ]
+    ],
+    "sku": "NAFAS-009",
+    "gender": "male"
   },
   {
     "family": "woody-perfumes",
@@ -205,7 +223,9 @@
       "Musk",
       "Patchouli",
       "Pear"
-    ]
+    ],
+    "sku": "NAFAS-010",
+    "gender": "unisex"
   },
   {
     "family": "woody-perfumes",
@@ -221,7 +241,9 @@
       "Vetiver",
       "Mandarin (green)",
       "Geranium"
-    ]
+    ],
+    "sku": "NAFAS-011",
+    "gender": "unisex"
   },
   {
     "family": "woody-perfumes",
@@ -239,7 +261,9 @@
       "Neroli",
       "Cedarwood",
       "Ginger"
-    ]
+    ],
+    "sku": "NAFAS-012",
+    "gender": "male"
   },
   {
     "family": "woody-perfumes",
@@ -259,7 +283,9 @@
       "Amber",
       "Cypriol / Nagarmota",
       "Ciste Labdanum"
-    ]
+    ],
+    "sku": "NAFAS-013",
+    "gender": "unisex"
   },
   {
     "family": "woody-perfumes",
@@ -283,7 +309,9 @@
       "Patchouli",
       "Saffron",
       "Black Pepper"
-    ]
+    ],
+    "sku": "NAFAS-014",
+    "gender": "male"
   },
   {
     "family": "woody-perfumes",
@@ -307,7 +335,9 @@
       "Geranium",
       "Iris / Orris",
       "Tonka Bean"
-    ]
+    ],
+    "sku": "NAFAS-015",
+    "gender": "male"
   },
   {
     "family": "floral-perfumes",
@@ -331,7 +361,9 @@
       "Peony",
       "Vanilla",
       "Musk"
-    ]
+    ],
+    "sku": "NAFAS-016",
+    "gender": "female"
   },
   {
     "family": "floral-perfumes",
@@ -351,7 +383,9 @@
       "Peach",
       "Oakmoss",
       "Honeysuckle"
-    ]
+    ],
+    "sku": "NAFAS-017",
+    "gender": "female"
   },
   {
     "family": "floral-perfumes",
@@ -375,7 +409,9 @@
       "Aldehyde",
       "Pepper",
       "Pineapple"
-    ]
+    ],
+    "sku": "NAFAS-018",
+    "gender": "unisex"
   },
   {
     "family": "floral-perfumes",
@@ -397,7 +433,9 @@
       "Aldehyde",
       "Neroli",
       "Sandalwood"
-    ]
+    ],
+    "sku": "NAFAS-019",
+    "gender": "female"
   },
   {
     "family": "floral-perfumes",
@@ -421,7 +459,9 @@
       "Benzoin",
       "Cedarwood",
       "Mandarin"
-    ]
+    ],
+    "sku": "NAFAS-020",
+    "gender": "female"
   },
   {
     "family": "floral-perfumes",
@@ -441,7 +481,9 @@
       "Ylang-ylang",
       "Lemon",
       "Musk"
-    ]
+    ],
+    "sku": "NAFAS-021",
+    "gender": "female"
   },
   {
     "family": "floral-perfumes",
@@ -459,7 +501,9 @@
       "Rose",
       "Tuberose",
       "Green Notes"
-    ]
+    ],
+    "sku": "NAFAS-022",
+    "gender": "female"
   },
   {
     "family": "floral-perfumes",
@@ -473,7 +517,9 @@
       "Tuberose",
       "Ginger",
       "Sandalwood"
-    ]
+    ],
+    "sku": "NAFAS-023",
+    "gender": "female"
   },
   {
     "family": "floral-perfumes",
@@ -497,7 +543,9 @@
       "Cedarwood",
       "Mandarin",
       "Blackcurrant Bud"
-    ]
+    ],
+    "sku": "NAFAS-024",
+    "gender": "female"
   },
   {
     "family": "floral-perfumes",
@@ -521,7 +569,9 @@
       "Cardamom",
       "Cedarwood",
       "Cinnamon"
-    ]
+    ],
+    "sku": "NAFAS-025",
+    "gender": "female"
   },
   {
     "family": "floral-perfumes",
@@ -537,7 +587,9 @@
       "Vetiver",
       "Neroli",
       "Orange Blossom"
-    ]
+    ],
+    "sku": "NAFAS-026",
+    "gender": "unisex"
   },
   {
     "family": "floral-perfumes",
@@ -557,7 +609,9 @@
       "Neroli",
       "Violet",
       "Mate"
-    ]
+    ],
+    "sku": "NAFAS-027",
+    "gender": "female"
   },
   {
     "family": "floral-perfumes",
@@ -581,7 +635,9 @@
       "Cashmeran (Woody musky)",
       "Sandalwood",
       "Blackcurrant Bud"
-    ]
+    ],
+    "sku": "NAFAS-028",
+    "gender": "female"
   },
   {
     "family": "floral-perfumes",
@@ -603,7 +659,9 @@
       "Blackcurrant Bud",
       "Musk",
       "Patchouli"
-    ]
+    ],
+    "sku": "NAFAS-029",
+    "gender": "female"
   },
   {
     "family": "floral-perfumes",
@@ -625,7 +683,9 @@
       "Heliotrope",
       "Leather",
       "Suede"
-    ]
+    ],
+    "sku": "NAFAS-030",
+    "gender": "female"
   },
   {
     "family": "fresh-perfumes",
@@ -639,7 +699,9 @@
       "Violet",
       "Amber",
       "Orange Blossom"
-    ]
+    ],
+    "sku": "NAFAS-031",
+    "gender": "unisex"
   },
   {
     "family": "fresh-perfumes",
@@ -663,7 +725,9 @@
       "Juniper Berries",
       "Cedarwood",
       "Galbanum"
-    ]
+    ],
+    "sku": "NAFAS-032",
+    "gender": "female"
   },
   {
     "family": "fresh-perfumes",
@@ -687,7 +751,9 @@
       "Orange Blossom",
       "Rose",
       "Coumarin (Tonka Bean note)"
-    ]
+    ],
+    "sku": "NAFAS-033",
+    "gender": "unisex"
   },
   {
     "family": "fresh-perfumes",
@@ -711,7 +777,9 @@
       "Lemon",
       "Mandarin",
       "Amber"
-    ]
+    ],
+    "sku": "NAFAS-034",
+    "gender": "male"
   },
   {
     "family": "fresh-perfumes",
@@ -725,7 +793,9 @@
       "Mandarin",
       "Green Tea",
       "Woody Notes"
-    ]
+    ],
+    "sku": "NAFAS-035",
+    "gender": "female"
   },
   {
     "family": "fresh-perfumes",
@@ -749,7 +819,9 @@
       "Green Notes",
       "Musk",
       "Pink Pepper"
-    ]
+    ],
+    "sku": "NAFAS-036",
+    "gender": "female"
   },
   {
     "family": "fresh-perfumes",
@@ -767,7 +839,9 @@
       "Cardamom",
       "Vetiver",
       "Aldehyde"
-    ]
+    ],
+    "sku": "NAFAS-037",
+    "gender": "male"
   },
   {
     "family": "fresh-perfumes",
@@ -785,7 +859,9 @@
       "Palisander Rosewood",
       "Sclarene",
       "Oakmoss"
-    ]
+    ],
+    "sku": "NAFAS-038",
+    "gender": "male"
   },
   {
     "family": "fresh-perfumes",
@@ -807,7 +883,9 @@
       "Oakmoss",
       "Violet Leaves",
       "Vetiver (Haiti)"
-    ]
+    ],
+    "sku": "NAFAS-039",
+    "gender": "male"
   },
   {
     "family": "fresh-perfumes",
@@ -831,7 +909,9 @@
       "Mint",
       "Bergamot",
       "Cedarwood"
-    ]
+    ],
+    "sku": "NAFAS-040",
+    "gender": "male"
   },
   {
     "family": "fresh-perfumes",
@@ -855,7 +935,9 @@
       "Artemisia",
       "Saffron",
       "Musk"
-    ]
+    ],
+    "sku": "NAFAS-041",
+    "gender": "male"
   },
   {
     "family": "fresh-perfumes",
@@ -869,7 +951,9 @@
       "Neroli",
       "Musk",
       "Orange Blossom"
-    ]
+    ],
+    "sku": "NAFAS-042",
+    "gender": "unisex"
   },
   {
     "family": "fresh-perfumes",
@@ -885,7 +969,9 @@
       "Cedarwood",
       "Grapefruit",
       "Vetiver"
-    ]
+    ],
+    "sku": "NAFAS-043",
+    "gender": "unisex"
   },
   {
     "family": "fresh-perfumes",
@@ -907,7 +993,9 @@
       "Palisander Rosewood",
       "Clary Sage",
       "Tarragon"
-    ]
+    ],
+    "sku": "NAFAS-044",
+    "gender": "male"
   },
   {
     "family": "fresh-perfumes",
@@ -931,7 +1019,9 @@
       "Bergamot",
       "Incense / Olibanum",
       "Patchouli"
-    ]
+    ],
+    "sku": "NAFAS-045",
+    "gender": "male"
   },
   {
     "family": "amber-perfumes",
@@ -955,7 +1045,9 @@
       "Lily Of The Valley",
       "Plum",
       "Rose"
-    ]
+    ],
+    "sku": "NAFAS-046",
+    "gender": "female"
   },
   {
     "family": "amber-perfumes",
@@ -969,7 +1061,9 @@
       "Amber",
       "Aldehyde",
       "Incense / Olibanum"
-    ]
+    ],
+    "sku": "NAFAS-047",
+    "gender": "unisex"
   },
   {
     "family": "amber-perfumes",
@@ -993,7 +1087,9 @@
       "Vanilla (Bourbon)",
       "Incense / Olibanum",
       "Jasmine"
-    ]
+    ],
+    "sku": "NAFAS-048",
+    "gender": "female"
   },
   {
     "family": "amber-perfumes",
@@ -1017,7 +1113,9 @@
       "Patchouli (Indonesia)",
       "Clove",
       "Rose (Turkey)"
-    ]
+    ],
+    "sku": "NAFAS-049",
+    "gender": "female"
   },
   {
     "family": "amber-perfumes",
@@ -1041,7 +1139,9 @@
       "Grapefruit",
       "Jasmine",
       "Rose (Turkey)"
-    ]
+    ],
+    "sku": "NAFAS-050",
+    "gender": "female"
   },
   {
     "family": "amber-perfumes",
@@ -1065,7 +1165,9 @@
       "Iris / Orris",
       "Lemon",
       "Rose (Grasse)"
-    ]
+    ],
+    "sku": "NAFAS-051",
+    "gender": "female"
   },
   {
     "family": "amber-perfumes",
@@ -1079,7 +1181,9 @@
       "Musk",
       "Cardamom",
       "Spicy Notes"
-    ]
+    ],
+    "sku": "NAFAS-052",
+    "gender": "unisex"
   },
   {
     "family": "amber-perfumes",
@@ -1091,7 +1195,9 @@
     "notes": [
       "Incense / Olibanum",
       "Tonka Bean"
-    ]
+    ],
+    "sku": "NAFAS-053",
+    "gender": "unisex"
   },
   {
     "family": "amber-perfumes",
@@ -1115,7 +1221,9 @@
       "Ciste Labdanum",
       "Jasmine",
       "Lily Of The Valley"
-    ]
+    ],
+    "sku": "NAFAS-054",
+    "gender": "female"
   },
   {
     "family": "amber-perfumes",
@@ -1139,7 +1247,9 @@
       "Bergamot",
       "Mandarin",
       "Patchouli"
-    ]
+    ],
+    "sku": "NAFAS-055",
+    "gender": "female"
   },
   {
     "family": "amber-perfumes",
@@ -1155,7 +1265,9 @@
       "Bergamot",
       "Lavender",
       "Patchouli"
-    ]
+    ],
+    "sku": "NAFAS-056",
+    "gender": "unisex"
   },
   {
     "family": "amber-perfumes",
@@ -1179,7 +1291,9 @@
       "Leather",
       "Vetiver",
       "Saffron"
-    ]
+    ],
+    "sku": "NAFAS-057",
+    "gender": "unisex"
   },
   {
     "family": "amber-perfumes",
@@ -1195,7 +1309,9 @@
       "Ciste Labdanum",
       "Cashmeran (Woody musky)",
       "Coriander"
-    ]
+    ],
+    "sku": "NAFAS-058",
+    "gender": "unisex"
   },
   {
     "family": "amber-perfumes",
@@ -1213,7 +1329,9 @@
       "Lily",
       "Juniper Berries",
       "Iris / Orris"
-    ]
+    ],
+    "sku": "NAFAS-059",
+    "gender": "male"
   },
   {
     "family": "amber-perfumes",
@@ -1237,6 +1355,8 @@
       "Marine",
       "Ylang-ylang",
       "Jasmine (Sambac)"
-    ]
+    ],
+    "sku": "NAFAS-060",
+    "gender": "female"
   }
 ]

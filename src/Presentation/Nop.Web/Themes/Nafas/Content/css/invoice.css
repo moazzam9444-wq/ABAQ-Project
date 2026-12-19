@@ -1,0 +1,88 @@
+/* Shared by the order view and its print layout */
+@font-face{font-family:ReceiptSerif;src:url('../fonts/CormorantGaramond.ttf');font-weight:300 700}
+@font-face{font-family:ReceiptArabic;src:url('../fonts/NotoSansArabic.ttf');font-weight:100 900}
+html.html-order-details-page body {background:#f8f4f4}
+body .page.abaq-invoice {max-width:890px;margin:24px auto 50px;min-height:0}
+body .page.abaq-invoice .page-title {margin:0 0 16px;padding:0;gap:10px;border:0;min-height:auto}
+body .page.abaq-invoice .page-title h1 {margin:0 auto 0 0;margin-inline:0 auto;text-align:start;width:auto;font-size:27px}
+body .page.abaq-invoice .page-title .button-2 {min-height:40px;padding:9px 18px;font-size:14px}
+#abaq-sheet {--wine:#431329;--line:#e8dbe0;--edge:clamp(22px,3.5vw,44px);background:white;border:1px solid var(--line);box-shadow:0 12px 40px #380f2210;color:#321426;text-align:start;padding:0 var(--edge) 24px;font-size:14px;line-height:1.6}
+#abaq-sheet * {box-sizing:border-box}
+#abaq-sheet .receipt-head {display:flex;justify-content:space-between;align-items:center;gap:12px;margin-inline:calc(-1 * var(--edge));padding:22px var(--edge);background:#380e23;color:#fff;border-bottom:3px solid #c39562}
+.receipt-logo {font:500 48px/1 ReceiptSerif,serif;letter-spacing:4px;color:#ffebcd}
+.receipt-logo span {color:#d9a772}
+.receipt-id {text-align:end}
+#abaq-sheet .receipt-id h2 {font:600 21px/1.6 Manrope,ReceiptArabic,sans-serif;color:inherit;margin:0}
+.receipt-id time {color:#efdcd8;font-size:13px}
+#abaq-sheet .order-overview {display:flex;justify-content:space-between;gap:10px;margin:0;padding:17px 0;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none}
+#abaq-sheet .order-overview div:last-child {text-align:end}
+#abaq-sheet .order-overview span {display:block;color:#705563;font-size:13px}
+#abaq-sheet .order-overview strong {display:block;color:var(--wine);font-size:17px;font-weight:700}
+#abaq-sheet .order-details-area {display:flex;gap:36px;margin:0;padding:20px 0;border:0;background:none;overflow:visible}
+#abaq-sheet .order-details-area:after,#abaq-sheet .order-details-area:before {display:none}
+#abaq-sheet .order-details-area>div {width:auto;flex:1;min-width:0;float:none;margin:0;padding:0;text-align:start;background:none}
+#abaq-sheet .order-details-area>div+div {border-inline-start:1px solid var(--line);padding-inline-start:28px}
+#abaq-sheet .order-details-area>div>div,#abaq-sheet .section {margin:0;padding:0;background:none;border:0;box-shadow:none}
+#abaq-sheet .title {margin:0 0 5px;padding:0;border:none;text-align:start;color:#702742;font:700 15px/1.6 Manrope,ReceiptArabic,sans-serif;background:none}
+#abaq-sheet .info-list {margin:0;padding:0;list-style:none}
+#abaq-sheet .info-list li {font-size:14px;line-height:1.65;margin:0;padding:0;overflow-wrap:anywhere;color:#46343d;text-align:start}
+#abaq-sheet .info-list .name {font-weight:700}
+#abaq-sheet .info-list li:not(:is(.email,.phone,.fax,.name,.company,.custom-attributes-view,.vat,.repost,.payment-method,.shipping-method,.desired-delivery-date,.shipping-status)) {display:inline}
+#abaq-sheet :is(.billing-info,.shipping-info) li:has(~li):not(:is(.name,.company,.phone,.email,.fax,.vat,.custom-attributes-view)):after {content:" · ";color:#99697a}
+#abaq-sheet .order-details-area :is(.payment-method-info,.shipping-method-info) {margin-top:12px}
+#abaq-sheet :is(.payment-method,.shipping-method) .label {display:none}
+#abaq-sheet .products>.title {margin-bottom:8px}
+#abaq-sheet .products table {width:100%;border-collapse:collapse;border:0;margin:0;min-width:0}
+#abaq-sheet .products :is(th,td) {padding:9px 10px;border:0;border-bottom:1px solid var(--line);text-align:start;font-size:13px;background:white;color:inherit}
+#abaq-sheet .products th {background:#f6eef0;font-weight:700}
+#abaq-sheet .products :is(.price,.unit-price,.quantity,.total) {text-align:end;white-space:nowrap}
+#abaq-sheet .products .picture img {width:40px;height:48px;object-fit:contain}
+#abaq-sheet .products .product a {font-size:14px;color:var(--wine);font-weight:700}
+#abaq-sheet .section.totals {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px;margin:18px 0 0;float:none;width:100%}
+.receipt-note {flex:1;min-width:180px;text-align:start}
+.receipt-note strong {font:600 23px/1.5 ReceiptSerif,ReceiptArabic,serif;color:#63203e}
+[dir=rtl] .receipt-note strong {font-size:18px}
+.receipt-note p {margin:5px 0;max-width:28ch;font-size:13px;color:#705563}
+#abaq-sheet .total-info {width:min(100%,365px);min-width:0;margin:0;padding:0;border:0;background:none;box-shadow:none}
+#abaq-sheet .cart-total {border:0;border-collapse:collapse;width:100%;margin:0}
+#abaq-sheet .cart-total td {padding:5px 10px;border:0;text-align:start;font-size:14px;background:none;color:inherit}
+#abaq-sheet .cart-total td:last-child {text-align:end;white-space:nowrap}
+#abaq-sheet .cart-total tr:last-child td {background:#f6eef0;color:var(--wine);font-weight:700;padding-block:10px}
+#abaq-sheet .cart-total tr:last-child strong {font-size:17px;color:inherit}
+#abaq-sheet .totals .actions {width:100%;padding-top:14px;margin:0;border-top:1px solid var(--line);text-align:end}
+#abaq-sheet .actions button {font-size:14px;padding:9px 20px;margin:0}
+@media screen and (max-width:720px) {
+    #abaq-sheet {--edge:16px}
+    body .page.abaq-invoice .page-title h1 {width:100%;text-align:center}
+    #abaq-sheet .receipt-logo {font-size:30px;letter-spacing:1px}
+    #abaq-sheet .receipt-id h2 {font-size:16px}
+    #abaq-sheet .order-overview {flex-wrap:wrap}
+    #abaq-sheet .order-overview strong {font-size:14px}
+    #abaq-sheet .order-details-area {display:block}
+    #abaq-sheet .order-details-area>div+div {border:0;padding:14px 0 0;border-top:1px solid var(--line);margin-top:14px}
+    #abaq-sheet .products :is(table,tbody,tr,td) {display:block;width:100%;max-width:none}
+    #abaq-sheet .products :is(colgroup,thead) {display:none}
+    #abaq-sheet .products tr {padding:10px 0;border-block:1px solid var(--line)}
+    #abaq-sheet .products td {padding:3px 0;display:flex;justify-content:space-between;border:0;float:none}
+    #abaq-sheet .products .td-title {display:inline}
+    #abaq-sheet .section.totals {flex-direction:column-reverse;align-items:stretch}
+    #abaq-sheet .total-info {order:2;width:100%}
+    #abaq-sheet .receipt-note {order:1}
+}
+@media print {
+    @page {size:A4 portrait;margin:12mm}
+    html.html-order-details-page body {margin:0;background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+    .html-order-details-page :is(.header,.nafas-announcement,.footer,.admin-header-links,.abaq-chat,.page-title,.actions,.repost,.breadcrumb,.scroll-back-button) {display:none!important}
+    .html-order-details-page :is(.master-wrapper-content,.master-column-wrapper,.center-1,.page.abaq-invoice) {margin:0;padding:0;width:100%;max-width:none;min-height:0}
+    #abaq-sheet {--edge:4mm;border:0;box-shadow:none;padding-bottom:0;font:10pt/1.45 "Segoe UI",ReceiptArabic,sans-serif}
+    #abaq-sheet .receipt-head {padding-block:5mm}
+    #abaq-sheet .order-details-area {padding-block:4mm}
+    #abaq-sheet .order-overview {padding-block:3mm}
+    #abaq-sheet :is(.info-list li,.cart-total td,.products td,.products th) {font-size:9.5pt}
+    #abaq-sheet .products :is(td,th) {padding:5px}
+    #abaq-sheet .products .picture,#abaq-sheet .products .td-title {display:none}
+    #abaq-sheet .products .table-wrapper {overflow:visible}
+    #abaq-sheet :is(tr,.order-details-area,.totals,.receipt-head) {break-inside:avoid}
+    #abaq-sheet .products thead {display:table-header-group}
+    #abaq-sheet .total-info {width:48%}
+}

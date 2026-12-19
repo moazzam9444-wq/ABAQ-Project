@@ -3,7 +3,7 @@
 @{
     Layout = "_ColumnsOne";
     var ar = (await workContext.GetWorkingLanguageAsync()).Rtl;
-    NopHtml.AddTitleParts(ar ? "مساعد عبق لاختيار العطر" : "ABAQ AI fragrance finder");
+    NopHtml.AddTitleParts(await Abaq.Text("e5f6884f57c8", ar));
     NopHtml.AppendPageCssClassParts("html-nafas-finder-page");
 }
 @{ await Html.RenderPartialAsync("_NafasFinder"); }

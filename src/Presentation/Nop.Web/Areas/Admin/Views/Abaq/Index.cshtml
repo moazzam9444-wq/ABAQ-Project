@@ -1,0 +1,75 @@
+@inject Nop.Services.Catalog.IProductService CatalogEditor
+@inject Nop.Web.AbaqContent ContentEditor
+@{
+    ViewBag.PageTitle="محتوى عبق";
+    string group=ViewBag.Group;
+    string image=ViewBag.Image;
+    var groups=new Dictionary<string,string> {
+        ["Home"]="الرئيسية",["Scents"]="تصنيف العطور ونوتاتها",["Media"]="الصور",["TopicDetails"]="عن عبق",["Header"]="القائمة والتوصيل",["Footer"]="التذييل",
+        ["Chat"]="نافذة المساعد",["Assistant"]="رسائل المساعد",["Login"]="الدخول",["Register"]="التسجيل",["Collection"]="تصفّح العطور",
+        ["Details"]="تفاصيل الطلب",["OnePageCheckout"]="إتمام الشراء",["OpcPaymentMethods"]="طرق الدفع",["CreateOrUpdateAddress"]="العنوان",
+        ["Steps"]="خطوات الشراء",["NafasFinder"]="اختيار العطر",["CustomerNavigation"]="حساب العميل",["Catalog"]="الكتالوج"
+    };
+}
+<div dir="rtl" class="p-3" style="max-width:1160px;margin:auto;text-align:right">
+<h1>محتوى عبق</h1>
+<div class="my-3">
+@foreach(var link in new[]{"Product","Category","Discount","Topic","Language","Order"}){
+    <a class="btn btn-outline-secondary mb-1" href="@Url.Action("List",link)">@link</a>
+}
+</div>
+@foreach(var g in groups){
+<a class="btn mb-1 @(group==g.Key?"btn-dark":"btn-light")" href="@Url.Action("Index",new {group=g.Key})">@g.Value</a>
+}
+@if(TempData["AbaqSaved"] is string saved){<div class="alert alert-success mt-2">@saved</div>}
+<form asp-action="Save" asp-controller="Abaq" method="post" asp-antiforgery="true">
+<input type="hidden" name="group" value="@group"/>
+<input type="hidden" name="image" value="@image"/>
+<div class="card p-3 mt-3">
+<h3>@groups[group]</h3>
+@if(group=="Scents"){
+    var catalog=await CatalogEditor.SearchProductsAsync(showHidden:true);
+    var selected=catalog.FirstOrDefault(x=>x.Id==(int)ViewBag.ProductId)??catalog.FirstOrDefault();
+    if(selected!=null){
+        var scent=(await ContentEditor.Scents())(selected.Id,selected.Sku);
+        <label>العطر<select class="form-control" name="productId" onchange="location.assign('?group=Scents&amp;productId='+this.value)">
+        @foreach(var p in catalog){<option value="@p.Id" selected="@(p.Id==selected.Id)">@p.Name (#@p.Id)</option>}
+        </select></label>
+        <a href="@Url.Action("Edit","Product",new {id=selected.Id})">تعديل المنتج والسعر والصور</a>
+        <label>الفئة<select class="form-control" name="gender">
+        @foreach(var g in new[]{"male","female","unisex"}){<option value="@g" selected="@(scent.Gender==g)">@(g=="male"?"رجالي":g=="female"?"نسائي":"للجنسين")</option>}
+        </select></label>
+        <label>العائلة في جدول المقارنة<select class="form-control" name="family">
+        @foreach(var family in new[]{"","woody-perfumes","floral-perfumes","fresh-perfumes","amber-perfumes"}){<option value="@family" selected="@(scent.Family==family)">@(family==""?"غير محدد":family)</option>}
+        </select></label>
+        <p>افصل النوتات بفواصل، بنفس العدد والترتيب في اللغتين. غيّر قسم التصفّح من صفحة المنتج.</p>
+        <label>نوتات المقارنة بالعربي<textarea class="form-control" name="notesAr">@string.Join("، ",scent.NotesAr)</textarea></label>
+        <label>English<textarea dir="ltr" class="form-control" name="notes">@string.Join(", ",scent.Notes)</textarea></label>
+    }
+}else if(group=="Media"){
+    <div>
+    @foreach(var item in Nop.Web.AbaqContent.Images){
+        <a class="btn mb-1 @(item.Key==image?"btn-primary":"btn-light")" href="@Url.Action("Index",new {group,image=item.Key})">@item.Value</a>
+    }
+    </div>
+    <p>اختر صورة PNG أو JPEG أو WebP ثم اضغط حفظ.</p>
+    @if(image=="notes"){<p>استخدم صورة مربّعة مقسّمة بالتساوي. في الأعلى الخشبية يسارًا والزهرية يمينًا، وفي الأسفل المنعشة يسارًا والعنبرية يمينًا.</p>}
+    <img src="@await ContentEditor.Image(image)" style="max-height:240px;max-width:100%;object-fit:contain" alt="@Nop.Web.AbaqContent.Images[image]"/>
+    <div dir="ltr">@await Html.PartialAsync("EditorTemplates/Picture",await ContentEditor.PictureId(image),new ViewDataDictionary(ViewData){TemplateInfo={HtmlFieldPrefix="pictureId"}})</div>
+}else{
+    <p>عدّل النص في اللغة المطلوبة. اترك الحقل فارغًا لاستعادة النص الأصلي. الأسعار والخصومات الفعلية تُعدّل من أقسامها.</p>
+    @foreach(var field in Nop.Web.AbaqDefaults.Fields.Where(x=>x.Group==group)){
+        <div class="row border-top py-2">
+        <label class="col-md-6">العربية<textarea class="form-control" name="@(field.Key+".ar")" rows="2">@await ContentEditor.Text(field.Key,true)</textarea></label>
+        <label class="col-md-6" dir="ltr" style="text-align:left">English<textarea class="form-control" name="@(field.Key+".en")" rows="2">@await ContentEditor.Text(field.Key,false)</textarea></label>
+        </div>
+    }
+}
+</div>
+<div class="p-2 bg-white" style="position:sticky;bottom:0;z-index:5">
+<button class="btn btn-primary" type="submit">حفظ التغييرات</button>
+<button class="btn btn-outline-secondary" type="submit" name="reset" value="true" onclick="return confirm('استعادة الإعدادات الأصلية للقسم المعروض؟')">استعادة الأصل</button>
+<a href="/" target="_blank" class="btn btn-link">عرض المتجر</a>
+</div>
+</form>
+</div>

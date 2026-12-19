@@ -4,61 +4,62 @@
     Layout = "_ColumnsOne";
     var ar = (await workContext.GetWorkingLanguageAsync()).Rtl;
     NopHtml.AppendPageCssClassParts("html-home-page");
+    var families = new[] {
+        ("woody", await Abaq.Text("4d1812b75e55", ar), await Abaq.Text("2ea593f090b5", ar)),
+        ("floral", await Abaq.Text("26a21d3abebb", ar), await Abaq.Text("f706e58a2fdf", ar)),
+        ("fresh", await Abaq.Text("4937da4dafd5", ar), await Abaq.Text("d20b14ea5be2", ar)),
+        ("amber", await Abaq.Text("13f8cbfda432", ar), await Abaq.Text("b4ff7e34fa7b", ar))
+    };
 }
-<div class="page home-page nafas-home">
-    <section class="iris" aria-labelledby="hero-title">
-        <img src="~/Themes/Nafas/Content/images/iris.png" asp-append-version="true" width="1983" height="793" alt="" fetchpriority="high"/>
-        <div class="iris-copy">
-            <div class="abaq-sign" aria-hidden="true">✧</div><h1 id="hero-title">@(ar ? "عطرٌ يشبهك،" : "Your scent.")<br/> <span>@(ar ? "وأثرٌ يبقى." : "Your signature.")</span></h1>
-            <p>@(ar ? "من رقّة السوسن إلى دفء العنبر، اكتشف عطرك بين أربع عائلات عطرية." : "From delicate iris to warm amber, explore four fragrance families and find your signature scent.")</p>
-            <div class="hero-actions"><a class="nafas-button" href="/perfumes">@(ar ? "تسوّق العطور" : "Shop fragrances")</a><a class="nafas-text-link" href="#fragrance-finder">@(ar ? "ساعدني أختار" : "Help me choose")</a></div>
+<div class="page home-page maison">
+    <section class="signature" aria-labelledby="signature-title">
+        <img src="@(await Abaq.Image("noir"))" asp-append-version="true" alt="" fetchpriority="high"/>
+        <div class="signature-copy">
+            <svg aria-hidden="true" width="120" height="44" viewBox="0 0 120 44" fill="none" stroke="currentColor" stroke-width="1.2">
+                <path d="M0 22h34m52 0h34M60 2Q47 17 60 23Q73 17 60 2ZM40 16Q43 31 60 23Q54 15 40 16ZM80 16Q77 31 60 23Q66 15 80 16ZM60 23Q50 30 60 42Q70 30 60 23Z"/>
+            </svg>
+            <h1 id="signature-title">@(await Abaq.Text("2dfe92d8fea4", ar))</h1>
+            <p>@(await Abaq.Text("e313553cba99", ar))</p>
+            <div>
+                <a href="/perfumes?gender=female">@(await Abaq.Text("b9ae5c68cca8", ar))</a>
+                <a href="/perfumes?gender=male">@(await Abaq.Text("9bd100346217", ar))</a>
+            </div>
         </div>
     </section>
-    <div class="abaq-break seal" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="29"/><path d="M32 10Q34 30 52 32Q34 34 32 54Q30 34 12 32Q30 30 32 10Z"/><path d="M18 18L25 25M39 39L46 46M46 18L39 25M25 39L18 46"/></svg></div>
-    <nav class="abaq-benefits" aria-label="@(ar?"خدمات عبق":"ABAQ services")">
-        <a href="/shippinginfo"><svg viewBox="0 0 32 32"><path d="M3 23V7H19V23H11M19 12H24L29 18V23H27M19 23H21M4 13H12M4 17H9"/><circle cx="8" cy="24" r="3"/><circle cx="24" cy="24" r="3"/></svg>@(ar?"التوصيل داخل الأردن":"Jordan delivery")</a>
-        <a href="#fragrance-finder"><svg viewBox="0 0 32 32"><path d="M13 4Q14 15 24 17Q14 19 13 30Q11 19 2 17Q11 15 13 4ZM24 2L25 7L30 8L25 10L24 15L22 10L17 8L22 7Z"/></svg>@(ar?"اختيار عطر يناسبك":"Personal recommendations")</a>
-        <a href="/perfumes?gender=male"><svg viewBox="0 0 32 32"><rect x="6" y="11" width="20" height="18" rx="4"/><path d="M12 11V7H10V3H22V7H20V11M10 18H22M12 22H20"/></svg>@(ar?"العطور الرجالية":"Shop men")</a>
-        <a href="/perfumes?gender=female"><svg viewBox="0 0 32 32"><path d="M16 27C2 25 3 11 3 11Q16 12 16 27ZM16 27C30 25 29 11 29 11Q16 12 16 27ZM10 13Q11 7 16 3Q21 7 22 13"/></svg>@(ar?"العطور النسائية":"Shop women")</a>
-    </nav>
-    <div class="abaq-break bloom" aria-hidden="true"><svg viewBox="0 0 128 52"><path d="M64 44Q44 27 64 5Q84 27 64 44ZM64 44Q41 43 38 16Q55 20 57 30M64 44Q87 43 90 16Q73 20 71 30M56 43Q35 44 21 30Q36 29 44 34M72 43Q93 44 107 30Q92 29 84 34"/><circle cx="12" cy="26" r="2"/><circle cx="116" cy="26" r="2"/></svg></div>
-    <section class="nafas-collections" id="collections" aria-labelledby="collection-title">
-        <div class="nafas-section-heading"><div><h2 id="collection-title">@(ar ? "العائلات العطرية" : "Fragrance families")</h2></div><span>@(ar ? "١٥ عطرًا في كل مجموعة" : "15 discoveries in every collection")</span></div>
-        <div class="collection-grid">
-            <a class="collection-card woody" href="/woody-perfumes"><div class="collection-image"><img src="~/Themes/Nafas/Content/images/perfumes/nafas-3.jpg" alt="Chanel Antaeus Pour Homme" loading="lazy" width="300" height="330" /></div><div class="collection-caption"><div><h3>@(ar ? "خشبية" : "Woody")</h3><p>@(ar ? "عمق وهدوء وحضور" : "Grounded. Quietly confident.")</p></div></div></a>
-            <a class="collection-card floral" href="/floral-perfumes"><div class="collection-image"><img src="~/Themes/Nafas/Content/images/perfumes/nafas-19.jpg" alt="Chanel Nº 5 Eau de Toilette" loading="lazy" width="300" height="330" /></div><div class="collection-caption"><div><h3>@(ar ? "زهرية" : "Floral")</h3><p>@(ar ? "رقيقة بطبيعتها" : "A softer side of you.")</p></div></div></a>
-            <a class="collection-card fresh" href="/fresh-perfumes"><div class="collection-image"><img src="~/Themes/Nafas/Content/images/perfumes/nafas-34.jpg" alt="Chanel Bleu de Chanel Parfum" loading="lazy" width="300" height="330" /></div><div class="collection-caption"><div><h3>@(ar ? "منعشة" : "Fresh")</h3><p>@(ar ? "بداية خفيفة ليومك" : "Like a breath of fresh air.")</p></div></div></a>
-            <a class="collection-card amber" href="/amber-perfumes"><div class="collection-image"><img src="~/Themes/Nafas/Content/images/perfumes/nafas-51.jpg" alt="Guerlain Shalimar Eau de Toilette" loading="lazy" width="300" height="330" /></div><div class="collection-caption"><div><h3>@(ar ? "شرقية وعنبرية" : "Amber & oriental")</h3><p>@(ar ? "دفء يرافق المساء" : "Made for the golden hours.")</p></div></div></a>
+    <section id="collections" class="maison-wrap">
+        <div class="maison-heading">
+            <h2>@(await Abaq.Text("a66b0de601ff", ar))</h2>
+            <a href="/perfumes">@(await Abaq.Text("27429a1f8a1d", ar))</a>
+        </div>
+        <div class="scent-shelf">
+            @foreach (var (slug, title, notes) in families)
+            {
+                <a href="/@(slug)-perfumes" class="scent-@slug">
+                    <div><h3>@title</h3><p>@notes</p></div>
+                </a>
+            }
         </div>
     </section>
-    <div class="abaq-break trail" aria-hidden="true"><svg viewBox="0 0 220 48"><path d="M1 24C49 22 79 56 110 24S173 18 219 24M1 24C49 26 79 -8 110 24S173 30 219 24"/><path class="foil" d="M110 16L117 24L110 32L103 24Z"/></svg></div>
-    <section class="abaq-how" id="how-it-works" aria-labelledby="how-title">
-      <h2 id="how-title">@(ar?"كيف تختار عطرك؟":"How it works")</h2>
-      <ol>
-        <li><a href="#collections"><b>01</b><h3>@(ar?"استكشف الروائح":"Explore the families")</h3><p>@(ar?"ابدأ بعائلة عطرية تحبّها، من الزهور الخفيفة إلى الأخشاب الدافئة.":"Start with a family you love, from airy florals to warm woods.")</p></a></li>
-        <li><a href="#fragrance-finder"><b>02</b><h3>@(ar?"احكِ لنا عن ذوقك":"Tell us your taste")</h3><p>@(ar?"صف المناسبة وحدّد ميزانيتك ليقترح مساعد عبق عطورًا تناسبك.":"Share the occasion and your budget for personal recommendations.")</p></a></li>
-        <li><a href="/perfumes"><b>03</b><h3>@(ar?"اختَر واطلب":"Choose your scent")</h3><p>@(ar?"قارن النوتات والأسعار، ثم أضف عطرك للسلة واختر عنوان التوصيل.":"Compare notes and prices, add your pick to the bag and enter your delivery address.")</p></a></li>
-      </ol>
-    </section>
-    <div class="abaq-break jewel" aria-hidden="true"><svg viewBox="0 0 114 44"><path d="M57 3L76 22L57 41L38 22ZM57 3L64 22L57 41L50 22ZM38 22H76M22 15L29 22L22 29L15 22ZM92 15L99 22L92 29L85 22Z"/><circle cx="4" cy="22" r="2"/><circle cx="110" cy="22" r="2"/></svg></div>
-    <section class="nafas-featured" aria-label="@(ar ? "اختيارات عبق" : "The ABAQ selection")">
-        <div class="nafas-section-heading"><div><p>@(ar ? "تعرّف عليها عن قرب" : "Worth getting to know")</p><h2>@(ar ? "من اختيارات عبق" : "The ABAQ selection")</h2></div><a class="nafas-text-link" href="/perfumes">@(ar ? "تصفح العطور" : "Browse fragrances") </a></div>
+    <section class="maison-wrap nafas-featured">
+        <div class="maison-heading">
+            <h2>@(await Abaq.Text("287543171f25", ar))</h2>
+            <a href="/perfumes">@(await Abaq.Text("ae3f140a517e", ar))</a>
+        </div>
         @await Component.InvokeAsync(typeof(HomepageProductsViewComponent))
     </section>
-    <div class="abaq-break drop" aria-hidden="true"><svg viewBox="0 0 96 60"><path d="M48 4C46 17 34 25 34 36A14 14 0 0 0 62 36C62 25 50 17 48 4ZM40 34Q39 42 46 44M25 26Q11 28 4 21M71 26Q85 28 92 21M25 33Q16 37 10 34M71 33Q80 37 86 34"/></svg></div>
-    @{ await Html.RenderPartialAsync("_NafasFinder"); }
-    <div class="abaq-break branches" aria-hidden="true"><svg viewBox="0 0 210 54"><path d="M1 27Q50 12 94 34M209 27Q160 12 116 34M35 22Q22 5 12 12Q21 21 35 22ZM65 24Q50 4 39 9Q47 21 65 24ZM51 22Q27 23 21 38Q37 37 51 22ZM80 29Q61 26 51 42Q69 43 80 29ZM175 22Q188 5 198 12Q189 21 175 22ZM145 24Q160 4 171 9Q163 21 145 24ZM159 22Q183 23 189 38Q173 37 159 22ZM130 29Q149 26 159 42Q141 43 130 29Z"/><path class="foil" d="M105 9Q107 25 119 27Q107 29 105 45Q103 29 91 27Q103 25 105 9Z"/></svg></div>
-    <section class="abaq-story" aria-labelledby="story-title">
-        <div class="story-portrait" aria-hidden="true">
-            <svg class="story-sprig" viewBox="0 0 190 320"><g fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 312Q155 245 104 74M55 281Q70 203 13 157Q11 224 55 281ZM55 281Q47 218 13 157M93 229Q111 167 49 114Q45 178 93 229ZM93 229Q81 154 49 114M110 182Q169 155 174 83Q118 106 110 182ZM110 182Q135 114 174 83M76 265Q151 253 182 180Q112 192 76 265ZM76 265Q130 212 182 180M104 75Q68 45 90 6Q126 36 104 75ZM104 75L90 6M105 76Q114 32 154 25Q145 67 105 76ZM104 75Q51 80 35 38Q77 39 104 75Z"/></g></svg>
-            <img src="~/Themes/Nafas/Content/images/abaq-login.png" asp-append-version="true" loading="lazy" alt="" />
+    <section id="how-it-works" class="atelier maison-wrap" aria-labelledby="atelier-title">
+        <div class="atelier-copy">
+            <svg aria-hidden="true" width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 7Q18 25 3 26Q18 28 20 45Q22 28 37 26Q22 25 20 7ZM37 2Q36 10 29 11Q36 12 37 20Q38 12 45 11Q38 10 37 2Z"/></svg>
+            <h2 id="atelier-title">@(await Abaq.Text("7aa5373b8f56", ar))</h2>
+            <p>@(await Abaq.Text("15cbcac89558", ar))</p>
+            <div class="atelier-options">
+                <button type="button" aria-pressed="true" data-note="fresh" data-prompt="@(await Abaq.Text("9a5592c57bf7", ar))">@(await Abaq.Text("a440225d6c92", ar))</button>
+                <button type="button" aria-pressed="false" data-note="amber" data-prompt="@(await Abaq.Text("513e1ff98d79", ar))">@(await Abaq.Text("1985fb526718", ar))</button>
+                <button type="button" aria-pressed="false" data-note="floral" data-prompt="@(await Abaq.Text("8540468aae42", ar))">@(await Abaq.Text("05610e5f5acd", ar))</button>
+            </div>
+            <button type="button" class="guide-chat">@(await Abaq.Text("ecede03ad6a7", ar))</button>
+            <a href="/about-us">@(await Abaq.Text("cf2f2a4a3c29", ar))</a>
         </div>
-        <div class="story-copy">
-            <div class="story-kicker"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2Q10 12 20 20Q30 12 20 2ZM38 20Q28 10 20 20Q28 30 38 20ZM20 38Q10 28 20 20Q30 28 20 38ZM2 20Q12 10 20 20Q12 30 2 20Z"/></svg>@(ar ? "حكاية عبق" : "Our story")</div>
-            <h2 id="story-title">@(ar ? "أشياء لا تُرى،" : "Some things are felt,") <em>@(ar ? "لكنها تُحسّ." : "not seen.")</em></h2>
-            <p>@(ar ? "أحيانًا تكفي نفحة واحدة لترجعك لمكان بتحبّه أو تذكّرك بشخص غالي. في عبق، بنساعدك تلاقي العطر اللي بيحكي قصّتك." : "A single note can bring back a favourite place or someone you miss. At ABAQ, we help you find a scent that tells your own story.")</p>
-            <a class="nafas-button" href="/about-us">@(ar ? "تعرّف على عبق" : "About ABAQ")</a>
-        </div>
+        <img class="atelier-art" src="@(await Abaq.Image("ruby"))" asp-append-version="true" alt="" loading="lazy" />
     </section>
 </div>
-

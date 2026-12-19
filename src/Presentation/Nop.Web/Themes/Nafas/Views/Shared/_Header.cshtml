@@ -1,13 +1,14 @@
 @using Nop.Core
 @inject IWorkContext workContext
 @{ var ar = (await workContext.GetWorkingLanguageAsync()).Rtl;
-    string? Current(string path) => string.Equals(Context.Request.Path.Value?.TrimEnd('/'), path, StringComparison.OrdinalIgnoreCase) ? "page" : null;
+    string CurrentGender(string gender) => Context.Request.Path == "/perfumes" && Context.Request.Query["gender"] == gender ? "page" : null;
+    string Current(string path) => string.Equals(Context.Request.Path.Value?.TrimEnd('/'), path, StringComparison.OrdinalIgnoreCase) && !Context.Request.Query.ContainsKey("gender") ? "page" : null;
 }
 <div class="nafas-announcement">
-    
-    <span>@(ar ? "توصيل مجاني داخل الأردن للطلبات من ١٠٠ دينار" : "Free Jordan delivery on orders from 100 JOD")</span>
+
+    <span>@(await Abaq.Text("8d1b7566ca3d", ar))</span>
 </div>
-<header class="header nafas-header abaq-bar">
+<header class="header nafas-header abaq-bar boutique">
     <a class="skip" href="#main">@T("Header.SkipNavigation.Text")</a>
     <div class="header-upper">
         <div class="header-logo">@await Component.InvokeAsync(typeof(LogoViewComponent))</div>
@@ -18,13 +19,21 @@
         </div>
     </div>
     <div class="nafas-nav-row">
-        <nav class="nafas-navigation" aria-label="@(ar ? "تصفح المتجر" : "Shop navigation")">
-            <a href="/perfumes" aria-current="@Current("/perfumes")">@(ar ? "كل العطور" : "All fragrances")</a>
-            <a href="/woody-perfumes" aria-current="@Current("/woody-perfumes")">@(ar ? "خشبية" : "Woody")</a>
-            <a href="/floral-perfumes" aria-current="@Current("/floral-perfumes")">@(ar ? "زهرية" : "Floral")</a>
-            <a href="/fresh-perfumes" aria-current="@Current("/fresh-perfumes")">@(ar ? "منعشة" : "Fresh")</a>
-            <a href="/amber-perfumes" aria-current="@Current("/amber-perfumes")">@(ar ? "شرقية وعنبرية" : "Amber & oriental")</a>
-            <a class="finder-nav" href="/fragrance-finder" aria-current="@Current("/fragrance-finder")"><span aria-hidden="true">✧</span> @if (ar) { <text>اكتشف عطرك</text> } else { <span class="finder-full">Find your fragrance</span><span class="finder-short">Scent finder</span> }</a>
+        <nav class="nafas-navigation" aria-label="@(await Abaq.Text("d325b2ce7c4b", ar))">
+            <a href="/" aria-current="@Current("")">@(await Abaq.Text("e42ba7a1ef56", ar))</a>
+            <a href="/perfumes" aria-current="@Current("/perfumes")">@(await Abaq.Text("5309ffd7bc19", ar))</a>
+            <a href="/perfumes?gender=male" aria-current="@(CurrentGender("male"))">@(await Abaq.Text("b37ca471000b", ar))</a>
+            <a href="/perfumes?gender=female" aria-current="@(CurrentGender("female"))">@(await Abaq.Text("a65458e49a7a", ar))</a>
+            <details class="scent-menu">
+                <summary>@(await Abaq.Text("0f5658f30625", ar))</summary>
+                <div>
+            <a href="/woody-perfumes" aria-current="@Current("/woody-perfumes")">@(await Abaq.Text("1816d4670f70", ar))</a>
+            <a href="/floral-perfumes" aria-current="@Current("/floral-perfumes")">@(await Abaq.Text("7e7c972ef3b6", ar))</a>
+            <a href="/fresh-perfumes" aria-current="@Current("/fresh-perfumes")">@(await Abaq.Text("ed0e64794585", ar))</a>
+            <a href="/amber-perfumes" aria-current="@Current("/amber-perfumes")">@(await Abaq.Text("84015e2d8531", ar))</a>
+
+                </div>
+            </details>
         </nav>
 
     </div>

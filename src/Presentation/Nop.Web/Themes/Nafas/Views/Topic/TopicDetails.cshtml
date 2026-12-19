@@ -1,0 +1,144 @@
+@model TopicModel
+
+@using Nop.Core.Domain.Seo
+@using Nop.Core.Domain.Topics
+@using Nop.Services.Helpers
+
+@inject IWebHelper webHelper
+@inject SeoSettings seoSettings
+
+@{
+    var isPopup = ViewBag.IsPopup ?? false;
+
+    if (!isPopup)
+    {
+        Layout = "_ColumnsOne";
+    }
+
+    if (!Model.IsPasswordProtected)
+    {
+        //title
+        NopHtml.AddTitleParts(!string.IsNullOrEmpty(Model.MetaTitle) ? Model.MetaTitle : Model.Title);
+        //meta
+        NopHtml.AddMetaDescriptionParts(Model.MetaDescription);
+        NopHtml.AddMetaKeywordParts(Model.MetaKeywords);
+    }
+
+    if (seoSettings.CanonicalUrlsEnabled)
+    {
+        var topicUrl = (await NopUrl.RouteGenericUrlAsync<Topic>(new { SeName = Model.SeName }, webHelper.GetCurrentRequestProtocol())).ToLowerInvariant();
+        NopHtml.AddCanonicalUrlParts(topicUrl, seoSettings.QueryStringInCanonicalUrlsEnabled);
+    }
+
+    //page class
+    NopHtml.AppendPageCssClassParts("html-topic-page");
+}
+@if (!isPopup && !Model.IsPasswordProtected && (Model.SystemName == "AboutUs" || Model.SeName == "about-us"))
+{
+    var ar = await Html.ShouldUseRtlThemeAsync();
+    <article class="house-story" id="ph-topic">
+        @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.CustomerTopicDetailsTop, additionalData = Model })
+        <header>
+            <img src="@(await Abaq.Image("amman"))" asp-append-version="true" alt="" fetchpriority="high" />
+            <div>
+                <span dir="ltr">ABAQ.</span>
+                <h1>@(await Abaq.Text("f10ba917d68f", ar))</h1>
+                <p>@(await Abaq.Text("6757fb09f059", ar))</p>
+            </div>
+        </header>
+        <section class="story-origin">
+            <div>
+                <h2>@(await Abaq.Text("477465827d63", ar))</h2>
+                <p>@(await Abaq.Text("bc4709fb275c", ar))</p>
+                <p>@(await Abaq.Text("48ae9afca5a8", ar))</p>
+                <a href="/perfumes">@(await Abaq.Text("3c903d092254", ar))</a>
+            </div>
+            <figure><img src="@(await Abaq.Image("login"))" asp-append-version="true" alt="" loading="lazy"/></figure>
+        </section>
+        <section class="story-families">
+            <h2>@(await Abaq.Text("bbfa90c7158c", ar))</h2>
+            <div class="house-notes">
+                <a href="/woody-perfumes">@(await Abaq.Text("498c238cf74c", ar))<small>@(await Abaq.Text("0b07815bcde9", ar))</small></a>
+                <a href="/floral-perfumes">@(await Abaq.Text("32dc02184526", ar))<small>@(await Abaq.Text("9c31cf728f02", ar))</small></a>
+                <a href="/fresh-perfumes">@(await Abaq.Text("0f75e622551a", ar))<small>@(await Abaq.Text("6aa0ed0702e4", ar))</small></a>
+                <a href="/amber-perfumes">@(await Abaq.Text("326cd8567490", ar))<small>@(await Abaq.Text("f483225def64", ar))</small></a>
+            </div>
+        </section>
+        <section class="story-help">
+            <div><h2>@(await Abaq.Text("4f1eb29ff7bf", ar))</h2>
+            <p>@(await Abaq.Text("35e5173629ce", ar))</p></div>
+            <button type="button" class="guide-chat">@(await Abaq.Text("d26a5c65fa71", ar))</button>
+        </section>
+        <details class="story-info"><summary>@Model.Title</summary>@Html.Raw(Model.Body)</details>
+        @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.CustomerTopicDetailsBottom, additionalData = Model })
+    </article>
+    return;
+}
+@if (Model.IsPasswordProtected)
+{
+    <script asp-location="Footer">
+        $(function() {
+            $('#button-password').on('click', function () {
+                var postData = {
+                    id: $("#topic-@Model.Id").val(),
+                    password: $('#password').val()
+                };
+                addAntiForgeryToken(postData);
+
+                $.ajax({
+                    cache: false,
+                    type: "POST",
+                    url: "@Url.RouteUrl(NopRouteNames.Ajax.TOPIC_AUTHENTICATE)",
+                    data: postData,
+                    dataType: "json",
+                    success: function (data, textStatus, jqXHR) {
+                        if (data.Authenticated) {
+                            $('#ph-topic #ph-title h1').html(data.Title);
+                            if ($('#ph-topic #ph-title h1').text().length == 0) {
+                                $('#ph-title').hide();
+                            }
+                            $('#ph-topic .page-body').html(data.Body);
+                            $('#ph-password').hide();
+                            $('#ph-topic').show();
+                            //we need to re-run the validation plugin after the content is loaded after successful authentication
+                            $.validator.unobtrusive.parse('#ph-topic');
+                        }
+                        else {
+                            $('#password-error').text(data.Error).fadeIn("slow");
+                            $('#ph-password #password').select().focus();
+                        }
+                    }
+                });
+                return false;
+            });
+        });
+
+        $(function() {
+            $('#ph-topic').hide();
+            $('#ph-password #password').select().focus();
+        });
+    </script>
+    <div class="topic-password" id="ph-password">
+        <form asp-route="@NopRouteNames.Ajax.TOPIC_AUTHENTICATE" method="post" autocomplete="off">
+            <input asp-for="Id" id="topic-@Model.Id" type="hidden" />
+            <label for="password" class="enter-password-title">
+                @T("Topic.EnterPassword")
+            </label>
+            <div class="enter-password-form">
+                <input name="password" id="password" type="password" />
+                <button type="submit" id="button-password" class="button-1 topic-password-button">@T("Topic.Button")</button>
+            </div>
+            <div class="password-error" id="password-error" style="display: none;"></div>
+        </form>
+    </div>
+}
+<div class="page topic-page" id="ph-topic">
+    @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.CustomerTopicDetailsTop, additionalData = Model })
+    <div class="page-title" id="ph-title">
+        <h1>@Model.Title</h1>
+    </div>
+    <div class="page-body">
+        @Html.Raw(Model.Body)
+    </div>
+    @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.CustomerTopicDetailsBottom, additionalData = Model })
+</div>

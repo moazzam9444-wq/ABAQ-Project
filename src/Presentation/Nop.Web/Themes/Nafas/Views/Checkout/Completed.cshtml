@@ -36,7 +36,7 @@
             <div class="buttons">
                 @if (!PdfOptions.DisablePdfInvoicesForPendingOrders || (await Orders.GetOrderByIdAsync(Model.OrderId))?.OrderStatus != Nop.Core.Domain.Orders.OrderStatus.Pending)
                 {
-                    <a class="nafas-button" href="@Url.RouteUrl(NopRouteNames.Standard.GET_ORDER_PDF_INVOICE, new { orderId = Model.OrderId })">@(await Html.ShouldUseRtlThemeAsync() ? "تحميل الفاتورة PDF" : "Download invoice PDF")</a>
+                    <a class="nafas-button" href="@Url.RouteUrl(NopRouteNames.Standard.GET_ORDER_PDF_INVOICE, new { orderId = Model.OrderId })">@(await Abaq.Text("invoice",await Html.ShouldUseRtlThemeAsync()))</a>
                 }
                 <button type="button" class="button-2 order-completed-continue-button" onclick="setLocation('@Url.RouteUrl(NopRouteNames.General.HOMEPAGE)')">@T("Checkout.ThankYou.Continue")</button>
             </div>

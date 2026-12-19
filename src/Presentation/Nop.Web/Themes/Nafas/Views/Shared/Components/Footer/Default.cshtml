@@ -6,14 +6,12 @@
     <div class="nafas-footer-main">
         <div class="footer-brand">
             <a class="nafas-wordmark" href="/" lang="en" dir="ltr">ABAQ.</a>
-            <p>@(ar ? "عطر يشبهك. وتفاصيل تحكي عنك." : "A fragrance that feels like you.")</p>
-            <span>@(ar ? "من الأردن، بشغفٍ للعطر." : "From Jordan, with a love for fragrance.")</span>
+            <p>@(await Abaq.Text("8f8bf6fd2487", ar))</p>
+            <span>@(await Abaq.Text("86ec1868f372", ar))</span>
         </div>
-        <div><h2>@(ar ? "استكشف" : "Explore")</h2><a href="/perfumes">@(ar?"كل العطور":"All fragrances")</a><a href="/woody-perfumes">@(ar ? "عطور خشبية" : "Woody perfumes")</a><a href="/floral-perfumes">@(ar ? "عطور زهرية" : "Floral perfumes")</a><a href="/fresh-perfumes">@(ar ? "عطور منعشة" : "Fresh perfumes")</a><a href="/amber-perfumes">@(ar ? "عطور شرقية وعنبرية" : "Amber & oriental")</a></div>
-        <div><h2>@(ar ? "عبق معك" : "Here to help")</h2><a href="/#how-it-works">@(ar?"كيف تختار عطرك؟":"How it works")</a><a href="/fragrance-finder">@(ar ? "مساعد اختيار العطر" : "AI fragrance finder")</a><a href="/about-us">@(ar ? "عن عبق" : "About ABAQ")</a><a href="/shippinginfo">@(ar ? "التوصيل والإرجاع" : "Delivery & returns")</a><a href="/customer/info">@T("Account.MyAccount")</a></div>
-        <div class="footer-note"><h2>@(ar ? "أهلًا بأول اختيار" : "Your first discovery")</h2><p>@(ar ? "خصم ١٠٪ على طلبك بالكود" : "Enjoy 10% off your order with")</p><button type="button" class="coupon-code" data-copy-code="ABAQ10"><b dir="ltr">ABAQ10</b> @(ar?"نسخ":"Copy")</button><p>@(ar ? "الأسعار والطلبات تجريبية لمشروع دراسي." : "Educational store. Demo prices and orders.")</p></div>
+        <div><h2>@(await Abaq.Text("10bc4608d52d", ar))</h2><a href="/perfumes">@(await Abaq.Text("5b8e0a15447f", ar))</a><a href="/woody-perfumes">@(await Abaq.Text("91a5ed1daa99", ar))</a><a href="/floral-perfumes">@(await Abaq.Text("0601ee0019e4", ar))</a><a href="/fresh-perfumes">@(await Abaq.Text("f4b223ee0e0d", ar))</a><a href="/amber-perfumes">@(await Abaq.Text("e1c4a489bd0e", ar))</a></div>
+        <div><h2>@(await Abaq.Text("7f8208310ae8", ar))</h2><a href="/#how-it-works">@(await Abaq.Text("e6fda8626d85", ar))</a><a href="/about-us">@(await Abaq.Text("89dd281d64d9", ar))</a><a href="/shippinginfo">@(await Abaq.Text("3845e8ac25e0", ar))</a><a href="/customer/info">@T("Account.MyAccount")</a></div>
+        <div class="footer-note"><h2>@(await Abaq.Text("ef37736f23be", ar))</h2><p>@(await Abaq.Text("65fd61cce86a", ar))</p><button type="button" class="coupon-code" data-copy-code="@(await Abaq.Text("coupon", ar))"><b dir="ltr">@(await Abaq.Text("coupon", ar))</b> @(await Abaq.Text("db88c6ae2a25", ar))</button><p>@(await Abaq.Text("9b0a3344c7b1", ar))</p></div>
     </div>
-    <div class="nafas-footer-bottom"><span>© @DateTime.Now.Year ABAQ | عبق</span><div><a href="/privacyinfo">@(ar ? "الخصوصية" : "Privacy")</a><a href="/conditionsofuse">@(ar ? "الشروط" : "Terms")</a></div><span class="footer-powered-by">Powered by <a href="https://www.nopcommerce.com/" target="_blank" rel="noopener">nopCommerce</a></span></div>
+    <div class="nafas-footer-bottom"><span>© @DateTime.Now.Year ABAQ | عبق</span><div><a href="/privacyinfo">@(await Abaq.Text("c79b7f83f0d8", ar))</a><a href="/conditionsofuse">@(await Abaq.Text("f847ffda27b5", ar))</a></div><span class="footer-powered-by">Powered by <a href="https://www.nopcommerce.com/" target="_blank" rel="noopener">nopCommerce</a></span></div>
 </footer>
-
-

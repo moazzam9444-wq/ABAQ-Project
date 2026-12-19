@@ -1,4 +1,4 @@
-﻿@model ShoppingCartModel
+@model ShoppingCartModel
 @{
     Layout = "_ColumnsOne";
 
@@ -18,6 +18,6 @@
     </div>
     <div class="page-body">
         @await Component.InvokeAsync(typeof(OrderSummaryViewComponent), new { overriddenModel = Model})
-        @if (!Model.Items.Any()){<a class="nafas-button" href="/perfumes">@(await Html.ShouldUseRtlThemeAsync() ? "تصفّح العطور" : "Browse fragrances")</a>}
+        @if (!Model.Items.Any()){<a class="nafas-button" href="/perfumes">@(await Abaq.Text("browse",await Html.ShouldUseRtlThemeAsync()))</a>}
     </div>
 </div>

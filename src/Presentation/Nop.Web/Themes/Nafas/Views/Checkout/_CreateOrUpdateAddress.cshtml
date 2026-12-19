@@ -1,0 +1,170 @@
+@model AddressModel
+@{
+    var ar = await Html.ShouldUseRtlThemeAsync();
+    var purpose = ViewData.TemplateInfo.HtmlFieldPrefix == "ShippingNewAddress" ? "shipping" : "billing";
+}
+
+<input class="address-id" asp-for="Id" type="hidden"/>
+<div class="edit-address boutique-address">
+    <h3>@(await Abaq.Text("5bb344eb3ac8", ar))</h3>
+    <div class="inputs">
+        <label asp-for="FirstName"></label>
+        <input asp-for="FirstName" autocomplete="@purpose given-name" />
+        <nop-required />
+        <span asp-validation-for="FirstName"></span>
+    </div>
+    <div class="inputs">
+        <label asp-for="LastName"></label>
+        <input asp-for="LastName" autocomplete="@purpose family-name" />
+        <nop-required />
+        <span asp-validation-for="LastName"></span>
+    </div>
+    <div class="inputs">
+        <label asp-for="Email"></label>
+        <input asp-for="Email" autocomplete="@purpose email" type="email" dir="ltr" placeholder="name@example.com" />
+        <nop-required />
+        <span asp-validation-for="Email"></span>
+    </div>
+    @if (Model.PhoneEnabled)
+    {
+        <div class="inputs">
+            <label asp-for="PhoneNumber"></label>
+            <input asp-for="PhoneNumber" autocomplete="@purpose tel" type="tel" dir="ltr" placeholder="07X XXX XXXX" />
+            @if (Model.PhoneRequired)
+            {
+                <nop-required />
+            }
+            <span asp-validation-for="PhoneNumber"></span>
+        </div>
+    }
+    @if (Model.CompanyEnabled)
+    {
+        <div class="inputs">
+            <label asp-for="Company"></label>
+            <input asp-for="Company" autocomplete="@purpose organization" />
+            @if (Model.CompanyRequired)
+            {
+                <nop-required />
+            }
+            <span asp-validation-for="Company"></span>
+        </div>
+    }
+    @if (Model.CountryEnabled || Model.CityEnabled || Model.StreetAddressEnabled)
+    {
+        <h3>@(await Abaq.Text("a9d69078f79d", ar))</h3>
+    }
+    @if (Model.CountryEnabled)
+    {
+        <div class="inputs">
+            <label asp-for="CountryId"></label>
+            <select asp-for="CountryId" autocomplete="@purpose country-name" asp-items="Model.AvailableCountries"
+                    data-trigger="country-select"
+                    data-url="@(Url.RouteUrl(NopRouteNames.Ajax.GET_STATES_BY_COUNTRY_ID))"
+                    data-stateprovince="#@Html.IdFor(model => model.StateProvinceId)"
+                    data-loading="#states-loading-progress"></select>
+            <nop-required />
+            <span asp-validation-for="CountryId"></span>
+        </div>
+    }
+
+    @if (Model.CountryEnabled && Model.StateProvinceEnabled)
+    {
+        <div class="inputs">
+            <label asp-for="StateProvinceId"></label>
+            <select asp-for="StateProvinceId" autocomplete="@purpose address-level1" asp-items="Model.AvailableStates"
+                    data-trigger="state-select">
+            </select>
+            <nop-required id="state-province-req" />
+            <span id="states-loading-progress" style="display: none;" class="please-wait">@T("Common.Wait")</span>
+            <span asp-validation-for="StateProvinceId"></span>
+        </div>
+
+        <script asp-location="Footer">
+            $(function(){
+                var stateProvinceInput = $('#@Html.IdFor(model => model.StateProvinceId)');
+                stateProvinceInput.on('change', function() {
+                    $('#state-province-req').toggle($('option', stateProvinceInput).length > 1);
+                });
+
+                stateProvinceInput.trigger('change');
+            });
+        </script>
+    }
+    @if (Model.CountyEnabled)
+    {
+        <div class="inputs">
+            <label asp-for="County"></label>
+            <input asp-for="County" />
+            @if (Model.CountyRequired)
+            {
+                <nop-required />
+            }
+            <span asp-validation-for="County"></span>
+        </div>
+    }
+    @if (Model.CityEnabled)
+    {
+        <div class="inputs">
+            <label asp-for="City"></label>
+            <input asp-for="City" autocomplete="@purpose address-level2" placeholder="@(await Abaq.Text("f99e81e118b2", ar))" />
+            @if (Model.CityRequired)
+            {
+                <nop-required />
+            }
+            <span asp-validation-for="City"></span>
+        </div>
+    }
+    @if (Model.StreetAddressEnabled)
+    {
+        <div class="inputs">
+            <label asp-for="Address1"></label>
+            <input asp-for="Address1" autocomplete="@purpose address-line1" placeholder="@(await Abaq.Text("3a75304c7b4c", ar))" />
+            @if (Model.StreetAddressRequired)
+            {
+                <nop-required />
+            }
+            <span asp-validation-for="Address1"></span>
+        </div>
+    }
+    @if (Model.StreetAddress2Enabled)
+    {
+        <div class="inputs">
+            <label asp-for="Address2"></label>
+            <input asp-for="Address2" autocomplete="@purpose address-line2" placeholder="@(await Abaq.Text("5bd68c565113", ar))" />
+            @if (Model.StreetAddress2Required)
+            {
+                <nop-required />
+            }
+            <span asp-validation-for="Address2"></span>
+        </div>
+    }
+    @if (Model.ZipPostalCodeEnabled)
+    {
+        <div class="inputs">
+            <label asp-for="ZipPostalCode"></label>
+            <input asp-for="ZipPostalCode" autocomplete="@purpose postal-code" />
+            @if (Model.ZipPostalCodeRequired)
+            {
+                <nop-required />
+            }
+            <span asp-validation-for="ZipPostalCode"></span>
+        </div>
+    }
+    @if (Model.FaxEnabled)
+    {
+        <div class="inputs">
+            <label asp-for="FaxNumber"></label>
+            <input asp-for="FaxNumber" />
+            @if (Model.FaxRequired)
+            {
+                <nop-required />
+            }
+            <span asp-validation-for="FaxNumber"></span>
+        </div>
+    }
+    @if (Model.CustomAddressAttributes.Count > 0)
+    {
+        @await Html.PartialAsync("_AddressAttributes", Model.CustomAddressAttributes)
+    }
+    @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.AddressBottom, additionalData = Model })
+</div>

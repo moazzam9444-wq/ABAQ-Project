@@ -9,10 +9,10 @@
 <div class="page registration-page login-page">
   <div class="page-body">
     <div class="access-shell">
-      <div class="access-image"><img src="~/Themes/Nafas/Content/images/abaq-cedar.png" asp-append-version="true" alt="" fetchpriority="high"/></div>
+      <div class="access-image"><img src="@(await Abaq.Image("cedar"))" asp-append-version="true" alt="" fetchpriority="high"/></div>
       <div class="access-body">
-        <h1>@(ar?"أنشئ حسابك":"Create your account")</h1>
-        <div class="access-register">@(ar?"عندك حساب؟":"Already a member?") <a asp-route="@NopRouteNames.General.LOGIN" asp-route-returnurl="@Context.Request.Query["ReturnUrl"]">@T("Account.Login")</a></div>
+        <h1>@(await Abaq.Text("addf97b7b230", ar))</h1>
+        <div class="access-register">@(await Abaq.Text("ed375b1c91b8", ar)) <a asp-route="@NopRouteNames.General.LOGIN" asp-route-returnurl="@Context.Request.Query["ReturnUrl"]">@T("Account.Login")</a></div>
         @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.RegisterTop, additionalData = Model })
         <form asp-route="@NopRouteNames.Standard.REGISTER" asp-route-returnurl="@Context.Request.Query["ReturnUrl"]" method="post" autocomplete="on">
             <div asp-validation-summary="ModelOnly" class="message-error"></div>
@@ -263,7 +263,7 @@
                                     <nop-required />
                                 }
                                 <span asp-validation-for="Phone"></span>
-                                
+
                             </div>
                             @if (Model.LoginByPhoneEnabled)
                             {
@@ -429,9 +429,3 @@
     </div>
 </div>
   </div></div>
-
-
-
-
-
-

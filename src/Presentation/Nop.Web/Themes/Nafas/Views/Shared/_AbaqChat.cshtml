@@ -1,37 +1,36 @@
 @inject Nop.Core.IWorkContext workContext
 @{var ar = (await workContext.GetWorkingLanguageAsync()).Rtl;}
-<aside class="abaq-chat" data-ar="@(ar?"yes":"no")">
+<aside data-phrases="@(await Abaq.Phrases(ar))" class="abaq-chat" data-ar="@(ar?"yes":"no")">
     <button type="button" class="abaq-launch" aria-expanded="false" aria-controls="abaq-dialog">
         <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 18a9 9 0 1 1 5 3l-7 1Z"/><path d="M8 10h8M8 14h5"/></svg>
-        @(ar?"مساعد عبق":"ABAQ chat")
+        @(await Abaq.Text("9bd922a80444", ar))
     </button>
-    <div class="abaq-hello" hidden><button type="button" aria-label="@(ar?"إغلاق":"Dismiss")">×</button>@(ar?"أهلًا فيك بعبق! أساعدك تختار عطرك؟":"Welcome to ABAQ! Need help finding a scent?")</div>
+    <div class="abaq-hello" hidden><button type="button" aria-label="@(await Abaq.Text("2623f57f4f2d", ar))">×</button>@(await Abaq.Text("523b16817e38", ar))</div>
     <div class="scent-shade" hidden></div>
-    <section id="abaq-dialog" hidden role="dialog" aria-modal="true" aria-label="@(ar?"مساعد العطور الذكي":"Fragrance assistant")">
+    <section id="abaq-dialog" hidden role="dialog" aria-modal="true" aria-label="@(await Abaq.Text("a382238377b7", ar))">
         <div class="chat-heading">
             <strong dir="ltr">ABAQ.</strong>
-            <div>@(ar?"مساعد العطور الذكي":"Fragrance assistant")<small>@(ar?"خبيرك لاختيار عطر يشبهك":"Your personal guide to fragrance")</small></div>
-            <button type="button" aria-label="@(ar?"تصغير":"Minimize")">−</button>
-            <button type="button" aria-label="@(ar?"إغلاق":"Close")">×</button>
+            <div>@(await Abaq.Text("a382238377b7", ar))<small>@(await Abaq.Text("149a94c0c2b9", ar))</small></div>
+            <button type="button" aria-label="@(await Abaq.Text("a080531b77ad", ar))">−</button>
+            <button type="button" aria-label="@(await Abaq.Text("4657def42d54", ar))">×</button>
         </div>
         <div role="log" aria-live="polite">
-            <div class="scent-day">@(ar?"اليوم":"Today")</div>
-            <p>@(ar?"مرحبًا بك في عبق 👋":"Welcome to ABAQ 👋")<br/>@(ar?"أنا مساعد العطور الذكي. كيف أقدر أساعدك؟":"I’m your fragrance assistant. How can I help?")</p>
+            <div class="scent-day">@(await Abaq.Text("02da5b7c640e", ar))</div>
+            <p>@(await Abaq.Text("2b4ecd5b4bcb", ar))<br/>@(await Abaq.Text("d70176da9ce3", ar))</p>
             <div class="chat-topics">
-                <button data-topic="learn"><svg viewBox="0 0 24 24"><path d="M9 4Q10 11 16 12Q10 13 9 20Q8 13 2 12Q8 11 9 4ZM18 1L19 5L23 6L19 7L18 11L17 7L13 6L17 5Z"/></svg>@(ar?"تعرّف على العطور":"Explore scents")</button>
-                <button data-topic="pick"><svg viewBox="0 0 24 24"><rect x="5" y="9" width="14" height="13" rx="4"/><path d="M10 9V5H8V2H16V5H14V9M19 3H22M19 6L22 7M9 15H15"/></svg>@(ar?"اختيار عطر يناسبك":"Find my scent")</button>
-                <button data-topic="compare"><svg viewBox="0 0 24 24"><path d="M12 2V21M6 21H18M3 6H21M5 6L1 15Q5 20 9 15ZM19 6L15 15Q19 20 23 15Z"/></svg>@(ar?"مقارنة عطور":"Compare scents")</button>
-                <button data-topic="gift"><svg viewBox="0 0 24 24"><path d="M3 11V22H21V11M2 7H22V11H2ZM12 22V7C0 7 7 -4 12 7C17 -4 24 7 12 7"/></svg>@(ar?"اقتراح هدية":"Gift ideas")</button>
+                <button data-topic="learn"><svg viewBox="0 0 24 24"><path d="M9 4Q10 11 16 12Q10 13 9 20Q8 13 2 12Q8 11 9 4ZM18 1L19 5L23 6L19 7L18 11L17 7L13 6L17 5Z"/></svg>@(await Abaq.Text("acd84b2166d8", ar))</button>
+                <button data-topic="pick"><svg viewBox="0 0 24 24"><rect x="5" y="9" width="14" height="13" rx="4"/><path d="M10 9V5H8V2H16V5H14V9M19 3H22M19 6L22 7M9 15H15"/></svg>@(await Abaq.Text("b9c08d86b0d8", ar))</button>
+                <button data-topic="compare"><svg viewBox="0 0 24 24"><path d="M12 2V21M6 21H18M3 6H21M5 6L1 15Q5 20 9 15ZM19 6L15 15Q19 20 23 15Z"/></svg>@(await Abaq.Text("04db5c8e371c", ar))</button>
+                <button data-topic="gift"><svg viewBox="0 0 24 24"><path d="M3 11V22H21V11M2 7H22V11H2ZM12 22V7C0 7 7 -4 12 7C17 -4 24 7 12 7"/></svg>@(await Abaq.Text("9f3f6e58d996", ar))</button>
             </div>
-            <small class="scent-hint">@(ar?"اختر موضوعًا أو اكتب سؤالك مباشرةً ✨":"Choose a topic or type your question ✨")</small>
+            <small class="scent-hint">@(await Abaq.Text("4f91aef8ef39", ar))</small>
         </div>
         <form action="/nafas/recommend" method="post">
             @Html.AntiForgeryToken()
             <input type="hidden" name="chat" value="true"/>
-            <input name="query" maxlength="500" required autocomplete="off" dir="auto" aria-label="@(ar?"رسالتك":"Message")" placeholder="@(ar?"اكتب رسالتك هنا…":"Write a message…")"/>
-            <button type="submit" aria-label="@(ar?"إرسال":"Send")"><svg viewBox="0 0 24 24"><path d="M3 10L21 3L14 21L11 13ZM11 13L21 3"/></svg></button>
+            <input name="query" maxlength="500" required autocomplete="off" dir="auto" aria-label="@(await Abaq.Text("c44619d218c3", ar))" placeholder="@(await Abaq.Text("bc138d65ce17", ar))"/>
+            <button type="submit" aria-label="@(await Abaq.Text("2d2d89468a0f", ar))"><svg viewBox="0 0 24 24"><path d="M3 10L21 3L14 21L11 13ZM11 13L21 3"/></svg></button>
         </form>
     </section>
 </aside>
 <script src="~/Themes/Nafas/Content/js/abaq-chat.js" asp-location="Footer" asp-exclude-from-bundle="true"></script>
-

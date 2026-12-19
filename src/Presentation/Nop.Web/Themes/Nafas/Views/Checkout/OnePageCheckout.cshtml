@@ -1,4 +1,4 @@
-﻿@model OnePageCheckoutModel
+@model OnePageCheckoutModel
 @using Nop.Core
 @using Nop.Services.Customers
 @using Nop.Services.Helpers
@@ -46,9 +46,9 @@
 <div class="page checkout-page">
     @await Html.PartialAsync("_AbaqSteps", 1)
     <header class="abaq-checkout-intro">
-        <div><h1>@(ar ? "خطوة أقرب لعطرك." : "Almost yours.")</h1>
-        <p>@(ar ? "تفاصيل بسيطة، ثم يصبح اختيارك طلبًا جاهزًا للمتابعة." : "A few details to turn your fragrance choice into an order.")</p></div>
-        <div class="abaq-checkout-caption"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10h14v11H5ZM8 10V6a4 4 0 0 1 8 0v4M12 14v3"/></svg><span>@(ar ? "تجربة شراء عبق" : "Your ABAQ checkout")<small>@(ar ? "الأسعار بالدينار الأردني" : "Prices in Jordanian dinars")</small></span></div>
+        <div><h1>@(await Abaq.Text("97fb3ffb6c1c", ar))</h1>
+        <p>@(await Abaq.Text("b7fe755a6cf1", ar))</p></div>
+        <div class="abaq-checkout-caption"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10h14v11H5ZM8 10V6a4 4 0 0 1 8 0v4M12 14v3"/></svg><span>@(await Abaq.Text("adc2e4997421", ar))<small>@(await Abaq.Text("8b455d3245f7", ar))</small></span></div>
     </header>
     <div class="page-body checkout-data">
         @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.OpcContentBefore, additionalData = Model })

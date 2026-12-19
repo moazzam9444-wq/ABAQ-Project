@@ -4,6 +4,6 @@
 @{
     Layout = "_ColumnsOne";
     var ar = (await workContext.GetWorkingLanguageAsync()).Rtl;
-    NopHtml.AddTitleParts(ar ? "كل العطور" : "All fragrances");
+    NopHtml.AddTitleParts(await Abaq.Text("ce8e6298b542", ar));
 }
 @await Html.PartialAsync("_AbaqCollection", Model)

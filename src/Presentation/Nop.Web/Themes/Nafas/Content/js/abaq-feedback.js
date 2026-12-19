@@ -22,9 +22,9 @@
   if (copy) copy.onclick = async () => {
     try {
       await navigator.clipboard.writeText(copy.dataset.copyCode);
-      displayBarNotification(ar?'تم نسخ كود الخصم ABAQ10':'Discount code ABAQ10 copied','success',4000);
+      displayBarNotification((ar?'تم نسخ كود الخصم ':'Discount code copied ') + copy.dataset.copyCode,'success',4000);
     } catch {
-      displayBarNotification(ar?'انسخ الكود يدويًا ABAQ10':'Copy the code manually — ABAQ10','warning',6000);
+      displayBarNotification((ar?'انسخ الكود يدويًا ':'Copy the code manually ') + copy.dataset.copyCode,'warning',6000);
     }
   };
 })();
@@ -55,3 +55,66 @@ window.abaqConfirm = function(action) {
     dialog.showModal();
   });
 };
+
+// One-page checkout replaces the address form after each AJAX step.
+(() => {
+  const checkout = document.getElementById('checkout-steps');
+  if (!checkout) return;
+  const ar = document.documentElement.dir === 'rtl';
+
+  function check(field) {
+    const row = field.closest('.inputs');
+    const hint = row.querySelector('[data-valmsg-for]');
+    if (!hint) return true;
+
+    let message = '';
+    if (!field.value.trim() && row.querySelector('.required')?.getClientRects().length) {
+      message = field.dataset.valRequired || (ar ? 'هذا الحقل مطلوب' : 'Please complete this field.');
+    } else if (field.type === 'email' && field.validity.typeMismatch) {
+      message = ar ? 'أدخل بريدًا إلكترونيًا صحيحًا' : 'Enter a valid email address.';
+    }
+    hint.id ||= field.id + '-message';
+    hint.textContent = message;
+    hint.classList.toggle('field-validation-error', !!message);
+    hint.classList.toggle('field-validation-valid', !message);
+    field.classList.toggle('input-validation-error', !!message);
+    field.setAttribute('aria-invalid', String(!!message));
+    field.setAttribute('aria-describedby', hint.id);
+    return !message;
+  }
+
+  checkout.addEventListener('click', event => {
+    const button = event.target.closest('.new-address-next-step-button, #save-billing-address-button, #save-shipping-address-button');
+    if (!button) return;
+    const fields = button.closest('.tab-section').querySelectorAll('.boutique-address > .inputs > :is(input,select)');
+    let first;
+    for (const field of fields) {
+      if (!field.disabled && field.getClientRects().length && !check(field)) first ??= field;
+    }
+    if (!first) return;
+    event.preventDefault();
+    event.stopPropagation();
+    first.focus();
+    first.scrollIntoView({block:'center'});
+  }, true);
+
+  checkout.addEventListener('input', event => {
+    if (event.target.matches('.boutique-address [aria-invalid="true"]')) check(event.target);
+  });
+})();
+
+(() => {
+  const menu = document.querySelector('.scent-menu');
+  if (!menu) return;
+  const closeOutside = event => {
+    if (!menu.contains(event.target)) menu.open = false;
+  };
+  document.addEventListener('click', closeOutside);
+  document.addEventListener('focusin', closeOutside);
+  menu.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.open) {
+      menu.open = false;
+      menu.querySelector('summary').focus();
+    }
+  });
+})();

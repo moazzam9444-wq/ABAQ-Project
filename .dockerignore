@@ -204,3 +204,6 @@ src/Presentation/Nop.Web/App_Data/appsettings*.json
 **/*.bak
 **/*.mdf
 **/*.ldf
+
+**/secrets.json
+**/secrets.*.json

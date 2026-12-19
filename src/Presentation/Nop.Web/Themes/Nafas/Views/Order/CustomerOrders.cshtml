@@ -49,7 +49,7 @@
                             }
                             @if (!PdfOptions.DisablePdfInvoicesForPendingOrders || order.OrderStatusEnum != Nop.Core.Domain.Orders.OrderStatus.Pending)
                             {
-                                <a class="nafas-button" href="@Url.RouteUrl(NopRouteNames.Standard.GET_ORDER_PDF_INVOICE, new { orderId = order.Id })">@(await Html.ShouldUseRtlThemeAsync() ? "تحميل الفاتورة PDF" : "Download invoice PDF")</a>
+                                <a class="nafas-button" href="@Url.RouteUrl(NopRouteNames.Standard.GET_ORDER_PDF_INVOICE, new { orderId = order.Id })">@(await Abaq.Text("invoice",await Html.ShouldUseRtlThemeAsync()))</a>
                             }
                             <button type="button" class="button-2 order-details-button" onclick="setLocation('@Url.RouteUrl(NopRouteNames.Standard.ORDER_DETAILS, new { orderId = order.Id })')">@T("Account.CustomerOrders.OrderDetails")</button>
                         </div>
@@ -69,7 +69,7 @@
         {
             <div class="no-data">
                 <strong>@T("Account.CustomerOrders.NoOrders")</strong>
-                <a class="nafas-button" href="/perfumes">@(await Html.ShouldUseRtlThemeAsync() ? "تصفّح العطور" : "Browse fragrances")</a>
+                <a class="nafas-button" href="/perfumes">@(await Abaq.Text("browse",await Html.ShouldUseRtlThemeAsync()))</a>
             </div>
         }
         @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.CustomerOrdersBottom, additionalData = Model })

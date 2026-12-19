@@ -1,4 +1,5 @@
-﻿@inject IWebHelper webHelper
+@inject Nop.Services.Security.IPermissionService abaqPermission
+@inject IWebHelper webHelper
 @inject IDateTimeHelper dateTimeHelper
 @inject ICustomerService customerService
 @inject IEventPublisher eventPublisher
@@ -78,6 +79,10 @@
                     <li class="nav-item">
                         <a class="nav-link" id="nopSideBarPusher" data-widget="pushmenu" href="#"><i class="fa fa-bars"></i></a>
                     </li>
+                    @if (await abaqPermission.AuthorizeAsync(Nop.Services.Security.StandardPermission.Configuration.MANAGE_SETTINGS))
+                    {
+                        <li class="nav-item"><a class="nav-link" href="@Url.Content("~/Admin/Abaq/Index")">محتوى عبق</a></li>
+                    }
                     @await Component.InvokeAsync(typeof(AdminWidgetViewComponent), new { widgetZone = AdminWidgetZones.HeaderToggleAfter })
                 </ul>
                 <a href="@Url.Content("~/Admin")" class="brand-link navbar-dark">
