@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="460" viewBox="0 0 1600 460" role="img" aria-labelledby="title desc">
+<title id="title">ABAQ — A fragrance that feels like you</title>
+<desc id="desc">ABAQ perfume store in a burgundy and champagne gold brand design.</desc>
+<defs>
+<radialGradient id="bg" cx="80%" cy="100%" r="100%"><stop stop-color="#6b203c"/><stop offset="1" stop-color="#250915"/></radialGradient>
+<linearGradient id="gold" x1="0" x2="1"><stop stop-color="#bb8955"/><stop offset=".5" stop-color="#ffe4bb"/><stop offset="1" stop-color="#bb8955"/></linearGradient>
+</defs>
+<rect width="1600" height="460" rx="24" fill="url(#bg)"/>
+<g stroke="#d8b185" stroke-width="1" opacity=".28" fill="none">
+<circle cx="1400" cy="230" r="260"/><circle cx="1400" cy="230" r="215"/><circle cx="1400" cy="230" r="170"/>
+<path d="M1070 230h660M1400 -70v600"/>
+</g>
+<path d="M1400 125Q1390 218 1320 230Q1390 242 1400 335Q1410 242 1480 230Q1410 218 1400 125Z" fill="none" stroke="url(#gold)" stroke-width="2"/>
+<path d="M90 70h90" stroke="#d5b187" stroke-width="2"/>
+<text x="90" y="252" fill="#f7d8aa" font-family="Georgia,serif" font-size="156" letter-spacing="12">ABAQ.</text>
+<text x="98" y="321" fill="#fff3e9" font-family="Arial,sans-serif" font-size="30" letter-spacing="1">A fragrance that feels like you.</text>
+<text x="98" y="384" fill="#d6b7c1" font-family="Arial,sans-serif" font-size="20">Discover your scent. Compare your choices. Make it yours.</text>
+</svg>

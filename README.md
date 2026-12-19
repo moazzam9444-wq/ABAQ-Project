@@ -1,216 +1,152 @@
-<h1 align="center">ABAQ | عبق</h1>
-
 <p align="center">
-  <strong>عطرٌ يشبهك، وأثرٌ يبقى.</strong><br>
-  An Arabic &amp; English perfume store with a local AI fragrance assistant.
+  <img src="docs/images/abaq-banner.svg" alt="ABAQ — A fragrance that feels like you" width="100%">
 </p>
 
 <p align="center">
-  nopCommerce · .NET 10 · SQL Server · Ollama · PayPal Sandbox
+  <strong>عبق — عطرٌ يشبهك</strong><br>
+  Discover perfumes with a little help from your own fragrance assistant.
 </p>
 
 <p align="center">
-  <a href="docs/SETUP.md">دليل التشغيل</a>
-  &nbsp; | &nbsp;
-  <a href="docs/NAFAS-presentation.html">عرض المشروع</a>
-  &nbsp; | &nbsp;
-  <a href="store-data/SOURCES.md">مصادر الكتالوج</a>
+  <a href="#the-experience">The experience</a>
+  &nbsp; · &nbsp;
+  <a href="#your-fragrance-assistant">The assistant</a>
+  &nbsp; · &nbsp;
+  <a href="#a-look-inside">Gallery</a>
+  &nbsp; · &nbsp;
+  <a href="docs/SETUP.md">Run the project</a>
 </p>
-
-![الصفحة الرئيسية لمتجر عبق بالعربية](docs/images/storefront.png)
-
-## عن عبق
-
-**عبق** متجر عطور تعليمي يقدّم تجربة تسوّق بالعربية والإنجليزية، من اكتشاف الرائحة المناسبة ومقارنة العطور، إلى إضافة المنتجات للسلة وإتمام الطلب والحصول على فاتورة PDF.
-
-هوية المتجر تجمع العنابي والذهبي مع تصميم مخصص يدعم اتجاهَي **RTL وLTR**. الأسعار معروضة بالدينار الأردني، والمساعد الذكي يعمل محليًا باستخدام **Ollama**.
-
-ABAQ helps customers explore fragrances, compare products, and complete a demo purchase through a bilingual storefront built on nopCommerce.
-
-## تجربة المتجر
-
-| الميزة | الموجود في عبق |
-| --- | --- |
-| الكتالوج | ٦٠ عطرًا بأسماء حقيقية، مع صور وأوصاف ونوتات وأسعار تجريبية |
-| الأقسام | خشبية، زهرية، منعشة، وشرقية وعنبرية، مع ١٥ منتجًا في كل قسم |
-| التصفح | بحث، صفحات منتجات، تقسيم صفحات، وتصفية حسب الفئة الرجالية أو النسائية أو للجنسين |
-| المساعد الذكي | اقتراح عطور حسب الوصف والميزانية، وعرض مقارنة داخل الشات |
-| حساب العميل | تسجيل ودخول، بيانات وعناوين، مفضلة، وطلبات سابقة |
-| إتمام الطلب | سلة، كوبونات، عنوان توصيل، اختيار الشحن والدفع، ومراجعة الإجمالي |
-| الدفع والفاتورة | دفع عند الاستلام للتجربة، وPayPal Sandbox، وفاتورة PDF |
-| الإدارة | إدارة المنتجات والأقسام والعملاء والطلبات والخصومات من لوحة nopCommerce |
-
-<details>
-<summary><strong>شاهد تصميم اختيار طريقة الدفع</strong></summary>
 
 <br>
 
-![صفحة إتمام الطلب واختيار طريقة الدفع بهوية عبق](docs/images/checkout.png)
+<table>
+  <tr>
+    <th align="center">60 fragrances</th>
+    <th align="center">4 scent families</th>
+    <th align="center">2 languages</th>
+    <th align="center">Jordanian dinars</th>
+  </tr>
+  <tr>
+    <td align="center">A collection to explore</td>
+    <td align="center">A starting point for every taste</td>
+    <td align="center">Arabic &amp; English</td>
+    <td align="center">Clear prices in JOD</td>
+  </tr>
+</table>
 
-توضح الصفحة الخطوة الحالية، وطريقة الدفع المحددة، ووصف كل خيار قبل الانتقال لمراجعة الطلب.
+## Meet ABAQ
+
+Choosing a perfume online starts with imagining how it smells. ABAQ helps turn that feeling into a choice.
+
+Explore fragrances for men, women and everyone in between. Start with a scent you enjoy, set a budget and compare your favourites before adding one to your basket.
+
+Created as a student project in Jordan, ABAQ brings a burgundy and gold visual identity to the full shopping journey, from the first visit to the final invoice.
+
+## The experience
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### Discover your scent
+
+Explore **woody, floral, fresh, and amber &amp; oriental** fragrances. Search the collection, browse by audience or narrow your choices by price.
+
+</td>
+<td width="50%" valign="top">
+
+### Compare with confidence
+
+See fragrance photos, prices and notes together. Compare suggestions inside the chat and find out what makes each option different.
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+### Enjoy a clear checkout
+
+Add your favourites to the basket, apply a discount code and enter your delivery details. Review the total before placing your order.
+
+</td>
+<td valign="top">
+
+### Keep everything together
+
+Save favourites, manage addresses and find past orders in your account. View order details and download a PDF invoice.
+
+</td>
+</tr>
+</table>
+
+## Your fragrance assistant
+
+Describe what you want in your own words. The assistant helps you find options from the ABAQ collection, with product cards shown directly in the conversation.
+
+> “I’m looking for a woody perfume for men under 50 JOD.”
+
+Continue with **“Show me alternatives”**, **“Something cheaper”** or **“Compare these.”** The assistant keeps your preferences during the conversation and can compare prices and fragrance notes in a table.
+
+It also welcomes visitors and helps with store questions about delivery, discounts, checkout and invoices. Questions outside ABAQ and fragrances receive a friendly message explaining its focus.
+
+The matching model runs locally through Ollama. Recommendations use the store catalog and available product information.
+
+## A look inside
+
+**The storefront**
+
+![ABAQ storefront with its men's fragrance campaign, bilingual navigation and burgundy brand colours](docs/images/storefront.png)
+
+<details>
+<summary><strong>View the checkout experience</strong></summary>
+
+<br>
+
+![ABAQ checkout with payment options and order steps](docs/images/checkout.png)
 
 </details>
 
-## إدارة محتوى عبق
+## Made for the store owner, too
 
-من شريط لوحة الإدارة، افتح **محتوى عبق** أو انتقل إلى `/Admin/Abaq/Index`. يتطلب المحرّر صلاحية إدارة الإعدادات.
+The dashboard brings everyday store management together.
 
-| القسم | ما يمكن تعديله |
+- Manage products, photos, prices, stock and categories.
+- Review customers, orders and discounts.
+- Edit Arabic and English storefront text through **محتوى عبق — ABAQ Content**.
+- Replace campaign images and update the home and About pages.
+- Edit fragrance audience labels, comparison notes and assistant messages.
+
+Content changes are saved in the store database. Layout, animations and application behaviour are maintained in the project files.
+
+## Explore the project
+
+| Start here | What you will find |
 | --- | --- |
-| الرئيسية وعن عبق | العناوين والنصوص العربية والإنجليزية |
-| الصور | الهيرو، قسم مساعد العطور، غلاف الحكاية، تسجيل الدخول، وصور العائلات |
-| القائمة والتذييل | أسماء الروابط ورسالة التوصيل والنصوص الترويجية |
-| رسائل المساعد | الترحيب والإرشادات ورسالة الأسئلة خارج الاختصاص |
-| تصنيف العطور ونوتاتها | رجالي ونسائي وللجنسين، ونوتات المقارنة باللغتين |
-| الحساب والشراء | نصوص الدخول والتسجيل والعنوان والدفع وخطوات الطلب |
+| [Setup guide](docs/SETUP.md) | Install and run ABAQ on another computer |
+| [Project presentation](docs/NAFAS-presentation.html) | Download the HTML file and open it in a browser |
+| [Catalog sources](store-data/SOURCES.md) | Fragrance data and image source notes |
+| [Project requirements](docs/BRIEF-COMPLIANCE.md) | Features mapped to the project brief |
 
-تُحفظ التعديلات في قاعدة بيانات المتجر وتظهر دون إعادة بناء المشروع. يمكن استعادة القيم الأصلية للقسم المعروض. تُدار أسماء المنتجات والأسعار والصور والمخزون من **Catalog → Products**، والخصومات والطلبات من أقسام nopCommerce الأساسية.
+<details>
+<summary><strong>A few technical details</strong></summary>
 
-تعديل التصميم والأنيميشن والمنطق البرمجي وبعض النصوص الثابتة يحتاج تعديل ملفات المشروع. تعديلات المحتوى المحلية وصور الإدارة المرفوعة لا تنتقل تلقائيًا إلى جهاز جديد عبر Git، ويبدأ الجهاز الجديد بالمحتوى الافتراضي المرفق.
+<br>
 
-## كيف يساعدك الذكاء الاصطناعي؟
+Built on **nopCommerce**, with a custom storefront, a local **Ollama** fragrance assistant and **PayPal Sandbox** test payments.
 
-يستخدم عبق نموذج **EmbeddingGemma 300M** عبر Ollama لمقارنة معنى طلب الزائر بأوصاف العطور الموجودة في الكتالوج.
+The setup guide covers Windows, Visual Studio, .NET, SQL Server, the demo catalog and local payment configuration.
 
-1. يصف الزائر الروائح أو المناسبة التي يبحث عنها.
-2. يحدّد ميزانيته والعائلة العطرية عند الحاجة.
-3. يحوّل النموذج النصوص إلى متجهات دلالية، ويقارن مدى التشابه بينها.
-4. يعرض المساعد المنتجات الأقرب للتفضيلات، مع أسمائها وأسعارها وروابطها الفعلية.
+</details>
 
-**مثال للتجربة**
+---
 
-> بدي عطر خشبي دافئ للمساء مع التوابل، بحدود ١٠٠ دينار.
+**An educational shopping experience**
 
-يفهم الشات الجنس والعائلة العطرية والميزانية في طلب واحد، ويعرض بطاقات المنتجات داخل المحادثة. ويمكن متابعة الطلب بعبارات مثل «أرخص» و«بدي بدائل»، مع الحفاظ على شروط الاختيار خلال المحادثة.
+Product names refer to real fragrances. Prices, stock, delivery, orders and payments are for demonstration. PayPal runs in Sandbox with no real money.
 
-تتيح واجهة الشات أيضًا مقارنة العطور المقترحة في جدول يعرض السعر والنوتات ومعلومات الاختيار المتاحة في المتجر. تعتمد التوصيات على الكتالوج، وتُعالج التفضيلات محليًا على جهاز تشغيل المتجر.
+The repository includes the application and default catalog. Local customer accounts, orders, content edits, database files and PayPal keys are not included. Brand names and product images identify their respective owners. See the [source notes](store-data/SOURCES.md) and [project license](LICENSE.md).
 
-جدول المقارنة يعرض صور المنتجات وأسماءها وأسعارها ونوتاتها، مع تمييز الأقل سعرًا وتوسيع النوتات الطويلة وتمرير أفقي على الموبايل.
-
-المساعد مخصص لعطور عبق وخدمات المتجر. فحص الاختصاص يعمل على الخادم قبل الردود، ويعيد رسالة توجيه عند أسئلة البرمجة والطبخ والمواضيع الخارجية. الفحص يعتمد على قواعد محددة وقد تحتاج الصيغ غير المتوقعة إلى تحسين. إرشادات الطلبات توجه الزائر إلى حسابه، ولا تعرض حالة طلب شخصي داخل المحادثة.
-
-## رحلة الشراء
-
-1. تصفّح العطور أو اطلب اقتراحًا من المساعد.
-2. افتح المنتج وراجع التفاصيل والسعر.
-3. أضفه للسلة وعدّل الكمية وطبّق كوبونًا إن رغبت.
-4. أكمل بيانات العنوان واختر التوصيل وطريقة الدفع.
-5. راجع الإجمالي وأكّد الطلب. عند اختيار PayPal Sandbox، وافق بحساب المشتري التجريبي ثم أكّد الدفع بعد العودة للمتجر.
-6. افتح تفاصيل الطلب وحمّل الفاتورة، وتابع الحالة من حسابك.
-
-| كوبون الخصم | القيمة |
-| --- | --- |
-| `ABAQ10` | خصم ١٠٪ من مجموع المنتجات |
-| `ABAQ5` | خصم ٥ دنانير من مجموع المنتجات |
-
-التوصيل التجريبي داخل الأردن بقيمة **٣ دنانير**، ومجاني للطلبات من **١٠٠ دينار** وفق إعدادات المتجر.
-
-## التقنيات
-
-| الجزء | التقنية |
-| --- | --- |
-| منصة المتجر | nopCommerce 5.00.2 |
-| الخادم | ASP.NET Core MVC و.NET 10 |
-| الواجهة | Razor، وCSS، وJavaScript، مع ثيم عبق المخصص |
-| قاعدة البيانات | Microsoft SQL Server |
-| التوصيات الذكية | Ollama وEmbeddingGemma 300M |
-| الدفع التجريبي | PayPal Sandbox REST API |
-| الإعداد المحلي | PowerShell 7 وسكربتات استيراد البيانات |
-
-## البدء على جهاز جديد
-
-التشغيل الموثّق يستخدم **Windows** و**PowerShell 7** و**SQL Server** ونسخة .NET SDK المحددة في `global.json`. يحتاج المساعد تثبيت Ollama، ويحتاج أول بناء وتنزيل للنموذج اتصالًا بالإنترنت.
-
-### ١. نزّل المشروع وابنِه
-
-```powershell
-git clone https://github.com/moazzam9444-wq/ABAQ-Project.git
-Set-Location ABAQ-Project
-./Setup-Abaq.ps1
-```
-
-### ٢. أنشئ قاعدة بياناتك وحساب الأدمن
-
-```powershell
-dotnet run --no-build --project src/Presentation/Nop.Web/Nop.Web.csproj --no-launch-profile --urls http://localhost:5090
-```
-
-افتح `http://localhost:5090` وأكمل معالج التثبيت بقاعدة جديدة باسم `NafasStore`، وحساب أدمن تختاره بنفسك، **بدون بيانات nopCommerce التجريبية**. بعد اكتمال تثبيت الإضافات أوقف التطبيق بـ `Ctrl+C`.
-
-تفاصيل اسم مثيل SQL Server والصلاحيات وخيارات التثبيت موجودة في [دليل الإعداد](docs/SETUP.md).
-
-### ٣. استورد بيانات عبق وشغّل المتجر
-
-```powershell
-./tools/Import-NafasStore.ps1
-./Start-Nafas.ps1
-```
-
-الأمر الأول يفترض اتصال SQL Server على `localhost` باستخدام Windows Integrated Authentication. إذا كنت تستخدم مثيلًا آخر، مرّر اسمه كما هو موضح في الدليل.
-
-| الوجهة المحلية | الرابط |
-| --- | --- |
-| المتجر | `http://localhost:5090` |
-| لوحة الإدارة | `http://localhost:5090/admin` |
-| مساعد العطور | نافذة الشات داخل المتجر |
-| إدارة محتوى عبق | `http://localhost:5090/Admin/Abaq/Index` |
-| العرض التقديمي | افتح `docs/NAFAS-presentation.html` محليًا في المتصفح |
-
-هذه روابط تشغيل محلية على جهازك.
-
-### التشغيل من Visual Studio
-
-افتح `src/NopCommerce.sln`، واختر `Nop.Web` كمشروع بدء التشغيل، ثم اضغط **F5**. اضبط عنوان ملف التشغيل المحلي على `http://localhost:5090` لاستخدام مسار PayPal المجهّز بالمشروع. أوقف أي نسخة شغّالة من PowerShell قبل البناء لتفادي قفل ملفات DLL.
-
-### تجربة PayPal Sandbox
-
-```powershell
-./Start-Nafas-Sandbox.ps1
-```
-
-أدخل **Client ID** و**Secret** لتطبيق Sandbox محليًا عند طلبهما. يتحقق السكربت منهما ويشغّل المتجر، ويُستخدم حساب **Personal تجريبي** للموافقة على الطلب.
-
-للتشغيل التلقائي من Visual Studio، شغّل `./Set-AbaqSandbox.ps1` مرة واحدة وأدخل مفاتيح Sandbox. تُحفظ في .NET User Secrets بحساب Windows خارج مجلد المشروع، ويقرأها Nop.Web تلقائيًا بوضع Development عند F5. التخزين محلي وغير مشفّر. سكربت Start-Nafas-Sandbox يبقى متاحًا للتشغيل بجلسة مؤقتة. تحويل العرض التجريبي ثابت بمقدار **1.41 USD لكل JOD**.
-
-## تنظيم المشروع
-
-```text
-ABAQ-Project/
-├── src/
-│   ├── Libraries/                         خدمات nopCommerce الأساسية
-│   ├── Plugins/                           سورس إضافات الدفع والشحن
-│   └── Presentation/Nop.Web/
-│       ├── Controllers/NafasController.cs المساعد والكتالوج
-│       ├── Controllers/NafasSandboxController.cs
-│       └── Themes/Nafas/                   ثيم عبق
-├── store-data/                            المنتجات والصور والترجمات والإعدادات الأولية
-├── tools/                                 أدوات الاستيراد والتحقق
-├── docs/                                  التوثيق والعرض وصور الواجهة
-├── Setup-Abaq.ps1                          بناء المشروع وإضافاته
-├── Set-AbaqSandbox.ps1                     حفظ مفاتيح Sandbox محليًا مرة واحدة
-├── Start-Nafas.ps1                         تشغيل المتجر والمساعد
-└── Start-Nafas-Sandbox.ps1                 تشغيل PayPal Sandbox
-```
-
-الأسماء التقنية `Nafas` و`NafasStore` وSKUs التي تبدأ بـ `NAFAS-` محفوظة للتوافق. الهوية المعروضة للمستخدم هي **عبق | ABAQ**.
-
-## التحقق
-
-شملت المراجعات بناء المشروع، عرض الواجهة بالعربية والإنجليزية على الكمبيوتر والموبايل، حفظ محتوى الإدارة واستعادته، تحديث تصنيف العطور، ومقارنة المنتجات بالنوتات الفعلية.
-
-اختُبرت **٥٠ حالة لفحص اختصاص الشات**، إلى جانب رفض الطلبات الخارجية المباشرة، والترحيب والتوصيل، والترشيحات بحسب الميزانية والجنس والعائلة، والمتابعات والمقارنة. اختُبر PayPal Sandbox والفاتورة في جلسات سابقة. إعادة الاختبار على جهاز آخر تحتاج قاعدة بيانات محلية وOllama ومفاتيح Sandbox وحساب مشتري تجريبي.
-
-أدوات التحقق متاحة داخل `tools`، وشرح المشروع ومتطلباته ضمن الملفات التالية.
-
-- [دليل الإعداد الكامل](docs/SETUP.md)
-- [توثيق المشروع](NAFAS-README.md)
-- [مطابقة متطلبات البريف](docs/BRIEF-COMPLIANCE.md)
-- [العرض التقديمي بصيغة HTML](docs/NAFAS-presentation.html)
-
-## بيانات التجربة والمصادر
-
-عبق مشروع تعليمي. الأسعار والمخزون والشحن والطلبات والدفع تجريبية، وتكامل PayPal يعمل في **Sandbox فقط** دون تحصيل أموال حقيقية.
-
-يحتوي المستودع بيانات المنتجات والصور والترجمات والإعدادات الأولية. حسابات العملاء وطلبات الاختبار وقاعدة البيانات الحالية وإعدادات الاتصال ومفاتيح الدفع مستثناة من الرفع.
-
-المشروع مبني على [nopCommerce](https://github.com/nopSolutions/nopCommerce)، مع الحفاظ على [الترخيص الأصلي](LICENSE.md) والإسناد. راجع [بيان مصادر الكتالوج والصور](store-data/SOURCES.md)، وتراخيص الخطوط المرفقة داخل مجلد الثيم.
+<p align="center">
+  <strong>ABAQ | عبق</strong><br>
+  A fragrance that feels like you.
+</p>
